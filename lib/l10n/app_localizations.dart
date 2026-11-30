@@ -8021,13 +8021,13 @@ abstract class AppLocalizations {
   /// No description provided for @prayerViaSacraTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Via-Sacra'**
+  /// **'Via-Sacra (Santo Afonso de Ligório)'**
   String get prayerViaSacraTitle;
 
   /// No description provided for @prayerViaSacraContent.
   ///
   /// In pt, this message translates to:
-  /// **'Em cada estação, diz-se:\nV. Nós vos adoramos, Senhor Jesus Cristo, e vos bendizemos.\nR. Porque pela vossa santa Cruz remistes o mundo.\n\n1ª Estação – Jesus é condenado à morte\nJesus, inocente, aceita a sentença injusta por amor de mim.\n\n2ª Estação – Jesus carrega a cruz\nSenhor, ajudai-me a levar com amor as cruzes de cada dia.\n\n3ª Estação – Jesus cai pela primeira vez\nQuando eu cair no pecado, levantai-me, Senhor.\n\n4ª Estação – Jesus encontra sua Mãe\nMaria, Mãe das Dores, ensinai-me a permanecer junto à cruz.\n\n5ª Estação – Simão Cireneu ajuda Jesus a carregar a cruz\nQue eu saiba ajudar quem sofre ao meu lado.\n\n6ª Estação – Verônica enxuga o rosto de Jesus\nGravai em meu coração o Vosso santo rosto.\n\n7ª Estação – Jesus cai pela segunda vez\nNão permitais que o desânimo me vença.\n\n8ª Estação – Jesus consola as mulheres de Jerusalém\nDai-me a graça de chorar os meus pecados.\n\n9ª Estação – Jesus cai pela terceira vez\nDai-me perseverança até o fim.\n\n10ª Estação – Jesus é despojado de suas vestes\nDespojai-me do apego às coisas passageiras.\n\n11ª Estação – Jesus é pregado na cruz\nSenhor, pregai ao Vosso amor a minha vontade.\n\n12ª Estação – Jesus morre na cruz\nObrigado, Jesus, por Vos entregardes por mim.\n\n13ª Estação – Jesus é descido da cruz e entregue a sua Mãe\nMaria, acolhei-me também em vossos braços.\n\n14ª Estação – Jesus é colocado no sepulcro\nQue eu morra para o pecado e ressuscite convosco.\n\nAo final, reza-se um Pai-Nosso, uma Ave-Maria e um Glória pelas intenções do Santo Padre.'**
+  /// **'Meditações e orações tradicionais de Santo Afonso Maria de Ligório (1761) para percorrer as catorze estações da Paixão de Nosso Senhor Jesus Cristo, com Oração Preparatória e Oração Final.'**
   String get prayerViaSacraContent;
 
   /// No description provided for @prayerDivineMercyChapletTitle.
@@ -11509,6 +11509,378 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{start} a {end}'**
   String novenaPeriod(String start, String end);
+
+  /// No description provided for @viaSacraSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meditações de Santo Afonso Maria de Ligório'**
+  String get viaSacraSubtitle;
+
+  /// No description provided for @viaSacraStepIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oração Preparatória'**
+  String get viaSacraStepIntro;
+
+  /// No description provided for @viaSacraStepFinal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oração Final'**
+  String get viaSacraStepFinal;
+
+  /// No description provided for @viaSacraStationCounter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estação {current} de 14'**
+  String viaSacraStationCounter(int current);
+
+  /// No description provided for @viaSacraJumpTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para uma estação'**
+  String get viaSacraJumpTitle;
+
+  /// No description provided for @viaSacraAdorationV.
+  ///
+  /// In pt, this message translates to:
+  /// **'V/. Nós vos adoramos, ó Cristo, e vos bendizemos.'**
+  String get viaSacraAdorationV;
+
+  /// No description provided for @viaSacraAdorationR.
+  ///
+  /// In pt, this message translates to:
+  /// **'R/. Porque pela vossa santa Cruz remistes o mundo.'**
+  String get viaSacraAdorationR;
+
+  /// No description provided for @viaSacraMeditationLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'MEDITAÇÃO'**
+  String get viaSacraMeditationLabel;
+
+  /// No description provided for @viaSacraPrayerLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'ORAÇÃO'**
+  String get viaSacraPrayerLabel;
+
+  /// No description provided for @viaSacraStationClosing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reza-se: 1 Pai-Nosso, 1 Ave-Maria e 1 Glória ao Pai.\n\nV/. Tende piedade de nós, Senhor.\nR/. Tende piedade de nós.\nV/. Pela misericórdia de Deus, descansem em paz as almas dos fiéis defuntos.\nR/. Amém.'**
+  String get viaSacraStationClosing;
+
+  /// No description provided for @viaSacraStabatVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó Mãe de amor, ó Mãe de dores, gravai as chagas do Salvador profundamente em meu coração.'**
+  String get viaSacraStabatVerse;
+
+  /// No description provided for @viaSacraIntroTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oração Preparatória (Ato de Contrição)'**
+  String get viaSacraIntroTitle;
+
+  /// No description provided for @viaSacraIntroBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\nMeu Senhor Jesus Cristo, Vós percorrestes com amor inefável este caminho para morrer por mim; e eu tantas vezes Vos desprezei e me afastei de Vós. Mas agora amo-Vos de todo o meu coração e, porque Vos amo, arrependo-me sinceramente de todas as ofensas que Vos fiz. Perdoai-me, meu Deus, e permiti que eu Vos acompanhe nesta dolorosa jornada.\n\nVós ides morrer por meu amor; e eu também quero morrer por vosso amor, ó meu amado Redentor. Sim, meu Jesus, convosco quero viver e convosco quero morrer.'**
+  String get viaSacraIntroBody;
+
+  /// No description provided for @viaSacraFinalTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oração Final diante de Jesus Crucificado'**
+  String get viaSacraFinalTitle;
+
+  /// No description provided for @viaSacraFinalBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eis-me aqui, ó bom e dulcíssimo Jesus! De joelhos ante a vossa divina presença, peço-Vos e suplico-Vos com o mais ardente fervor da minha alma que Vos digneis gravar em meu coração profundos sentimentos de fé, esperança e caridade, verdadeiro arrependimento dos meus pecados e firmíssimo propósito de emenda; enquanto, com grande afeto e dor interior, considero e contemplo as vossas cinco Chagas, tendo diante dos olhos o que já dizia de Vós, ó bom Jesus, o santo profeta Davi: \"Transpassaram as minhas mãos e os meus pés; contaram todos os meus ossos\". Amém.'**
+  String get viaSacraFinalBody;
+
+  /// No description provided for @viaSacraFinalIntentions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para lucrar as indulgências da Via-Sacra, reza-se ao final 1 Pai-Nosso, 1 Ave-Maria e 1 Glória ao Pai pelas intenções do Sumo Pontífice.'**
+  String get viaSacraFinalIntentions;
+
+  /// No description provided for @viaSacraPrevButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get viaSacraPrevButton;
+
+  /// No description provided for @viaSacraNextButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima'**
+  String get viaSacraNextButton;
+
+  /// No description provided for @viaSacraFinishButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluir Via-Sacra'**
+  String get viaSacraFinishButton;
+
+  /// No description provided for @viaSacraCompletedSnack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Via-Sacra concluída e registrada no seu Jardim!'**
+  String get viaSacraCompletedSnack;
+
+  /// No description provided for @viaSacra1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'1ª Estação — Jesus é condenado à morte'**
+  String get viaSacra1Title;
+
+  /// No description provided for @viaSacra1Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como Jesus, depois de cruelmente açoitado e coroado de espinhos, foi finalmente condenado por Pilatos a morrer crucificado.'**
+  String get viaSacra1Meditation;
+
+  /// No description provided for @viaSacra1Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu adorável Jesus, não foi Pilatos, mas os meus pecados que Vos condenaram à morte. Pelo mérito desta dolorosa caminhada, rogo-Vos que me assistais na jornada que a minha alma faz para a eternidade. Eu Vos amo, ó meu Jesus, meu amor, acima de todas as coisas; arrependo-me de todo o coração de Vos ter ofendido. Não permitais que eu torne a separar-me de Vós; fazei que eu Vos ame sempre e disponde de mim como Vos aprouver.'**
+  String get viaSacra1Prayer;
+
+  /// No description provided for @viaSacra2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'2ª Estação — Jesus carrega a Cruz às costas'**
+  String get viaSacra2Title;
+
+  /// No description provided for @viaSacra2Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como Jesus, ao caminhar com a pesada Cruz sobre os ombros, pensava em nós e oferecia ao Pai eterno a morte que por nós ia padecer.'**
+  String get viaSacra2Meditation;
+
+  /// No description provided for @viaSacra2Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu amantíssimo Jesus, abraço todas as tribulações que tiverdes destinado para mim até à morte; e peço-Vos, pelos méritos da dor que sofrestes ao carregar a vossa Cruz, que me deis forças para levar a minha com perfeita paciência e resignação. Eu Vos amo, Jesus, meu amor, acima de todas as coisas; arrependo-me de Vos ter ofendido. Não permitais que eu me separe de Vós; fazei que Vos ame sempre e fazei de mim o que quiserdes.'**
+  String get viaSacra2Prayer;
+
+  /// No description provided for @viaSacra3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'3ª Estação — Jesus cai pela primeira vez'**
+  String get viaSacra3Title;
+
+  /// No description provided for @viaSacra3Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera esta primeira queda de Jesus sob o peso da Cruz. A sua carne estava dilacerada pelos açoites, a cabeça coroada de espinhos e tanto sangue havia derramado que mal podia mover os passos; enfraquecido, caminhava com dificuldade e caiu por terra mais de uma vez.'**
+  String get viaSacra3Meditation;
+
+  /// No description provided for @viaSacra3Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu amado Jesus, não é o peso da Cruz, mas o peso dos meus pecados que Vos faz sofrer tamanhas dores. Pelo mérito desta primeira queda, livrai-me de cair em pecado mortal. Eu Vos amo, ó meu Jesus, de todo o coração; pesa-me de Vos ter ofendido. Não permitais que eu torne a ofender-Vos; fazei que eu Vos ame sempre e disponde de mim segundo a vossa vontade.'**
+  String get viaSacra3Prayer;
+
+  /// No description provided for @viaSacra4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'4ª Estação — Jesus encontra a sua Mãe dolorosa'**
+  String get viaSacra4Title;
+
+  /// No description provided for @viaSacra4Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera o encontro do Filho com a Mãe neste caminho. Jesus e Maria olharam-se mutuamente, e os seus olhares foram como setas agudas que traspassaram aqueles dois corações tão cheios de amor.'**
+  String get viaSacra4Meditation;
+
+  /// No description provided for @viaSacra4Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu amantíssimo Jesus, pela dor que sentistes neste encontro, concedei-me a graça de ser verdadeiramente devoto da vossa Santíssima Mãe. E vós, minha Rainha, que ficastes submersa em amargura, alcançai-me por vossa intercessão uma contínua e terna lembrança da Paixão do vosso Filho. Eu Vos amo, Jesus, meu amor; arrependo-me de Vos ter ofendido. Não permitais que eu me aparte de Vós; fazei que eu Vos ame sempre.'**
+  String get viaSacra4Prayer;
+
+  /// No description provided for @viaSacra5Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'5ª Estação — Simão Cireneu ajuda Jesus a levar a Cruz'**
+  String get viaSacra5Title;
+
+  /// No description provided for @viaSacra5Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como os algozes, vendo que a cada passo faltavam as forças a Jesus e temendo que morresse pelo caminho — pois desejavam vê-Lo morrer na infâmia da Cruz —, obrigaram Simão de Cirene a levar a Cruz atrás do Senhor.'**
+  String get viaSacra5Meditation;
+
+  /// No description provided for @viaSacra5Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu dulcíssimo Jesus, não quero recusar a cruz como fez o Cireneu; eu a aceito e a abraço de boa vontade. Aceito em particular a morte que me destinastes, com todas as dores que a acompanharem; uno-a à vossa morte e vo-la ofereço. Vós morrestes por meu amor; quero morrer por vosso amor e para Vos agradar. Ajudai-me com a vossa graça. Eu Vos amo, Jesus, meu amor; arrependo-me de Vos ter ofendido; fazei que eu Vos ame sempre.'**
+  String get viaSacra5Prayer;
+
+  /// No description provided for @viaSacra6Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'6ª Estação — Verônica enxuga o rosto de Jesus'**
+  String get viaSacra6Title;
+
+  /// No description provided for @viaSacra6Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como a piedosa mulher chamada Verônica, vendo Jesus tão aflito e com o rosto coberto de suor e sangue, estendeu-Lhe um pano; enxugando nele a face, o Senhor deixou impressa ali a sua santa imagem.'**
+  String get viaSacra6Meditation;
+
+  /// No description provided for @viaSacra6Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu amado Jesus, antes o vosso rosto era formosíssimo, mas nesta jornada perdeu toda a beleza, desfigurado pelas feridas e pelo sangue. Ai de mim! Também a minha alma era bela quando recebeu a vossa graça no Batismo, mas eu a desfigurei com os meus pecados. Só Vós, meu Redentor, podeis restituir-lhe a antiga formosura; fazei-o pelos méritos da vossa Paixão. Eu Vos amo, meu Jesus; arrependo-me de Vos ter ofendido; não permitais que eu me separe de Vós.'**
+  String get viaSacra6Prayer;
+
+  /// No description provided for @viaSacra7Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'7ª Estação — Jesus cai pela segunda vez'**
+  String get viaSacra7Title;
+
+  /// No description provided for @viaSacra7Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera a segunda queda de Jesus sob a Cruz, na qual se renovaram todas as dores das chagas da cabeça e de todo o corpo do aflitíssimo Senhor.'**
+  String get viaSacra7Meditation;
+
+  /// No description provided for @viaSacra7Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu mansíssimo Jesus, quantas vezes me perdoastes e quantas vezes tornei a cair e a ofender-Vos! Pelo mérito desta nova queda, ajudai-me a perseverar na vossa graça até à morte. Fazei que, em todas as tentações que me assaltarem, eu recorra sempre a Vós. Eu Vos amo de todo o meu coração, Jesus, meu amor; arrependo-me de Vos ter ofendido; fazei que eu Vos ame sempre e disponde de mim como quiserdes.'**
+  String get viaSacra7Prayer;
+
+  /// No description provided for @viaSacra8Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'8ª Estação — Jesus consola as mulheres de Jerusalém'**
+  String get viaSacra8Title;
+
+  /// No description provided for @viaSacra8Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como aquelas mulheres, vendo Jesus passar tão cansado e ensanguentado, choravam de compaixão. Mas Jesus disse-lhes: \"Não choreis sobre mim, mas chorai sobre vós mesmas e sobre vossos filhos\".'**
+  String get viaSacra8Meditation;
+
+  /// No description provided for @viaSacra8Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu aflitíssimo Jesus, choro as ofensas que Vos fiz, pelas penas que mereceram, mas sobretudo pelo desgosto que causaram a Vós, que tanto me amastes. Não é tanto o inferno, mas o vosso amor que me faz chorar os meus pecados. Meu Jesus, eu Vos amo mais do que a mim mesmo; arrependo-me de todo o coração de Vos ter ofendido. Não permitais que eu torne a separar-me de Vós; fazei que eu Vos ame sempre.'**
+  String get viaSacra8Prayer;
+
+  /// No description provided for @viaSacra9Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'9ª Estação — Jesus cai pela terceira vez'**
+  String get viaSacra9Title;
+
+  /// No description provided for @viaSacra9Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera a terceira queda de Jesus Cristo. A sua fraqueza era extrema, e extrema a crueldade dos soldados, que queriam fazê-Lo apressar o passo quando já quase não tinha forças para caminhar.'**
+  String get viaSacra9Meditation;
+
+  /// No description provided for @viaSacra9Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu maltratado Jesus, pelo mérito da fraqueza que quisestes padecer ao caminhar para o Calvário, dai-me força suficiente para vencer todo respeito humano e todos os meus maus desejos, que me levaram a desprezar a vossa amizade. Eu Vos amo, Jesus, meu amor, de todo o meu coração; arrependo-me de Vos ter ofendido. Não permitais que eu me separe de Vós; fazei que eu Vos ame sempre.'**
+  String get viaSacra9Prayer;
+
+  /// No description provided for @viaSacra10Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'10ª Estação — Jesus é despojado de suas vestes'**
+  String get viaSacra10Title;
+
+  /// No description provided for @viaSacra10Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera a violência com que Jesus foi despojado pelos algozes. Como a túnica interior estava colada às carnes chagadas, ao arrancá-la rasgaram com ela a pele do seu santíssimo corpo. Compadece-te do teu Senhor e fala-Lhe com ternura.'**
+  String get viaSacra10Meditation;
+
+  /// No description provided for @viaSacra10Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu inocente Jesus, pelo mérito da dor que sofrestes neste despojamento, ajudai-me a despojar-me de todo afeto às coisas terrenas, para que eu ponha todo o meu amor somente em Vós, que sois tão digno de ser amado. Eu Vos amo, meu Jesus, de todo o coração; pesa-me de Vos ter ofendido. Não permitais que eu me afaste de Vós; fazei que eu Vos ame sempre.'**
+  String get viaSacra10Prayer;
+
+  /// No description provided for @viaSacra11Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'11ª Estação — Jesus é pregado na Cruz'**
+  String get viaSacra11Title;
+
+  /// No description provided for @viaSacra11Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como Jesus, deitado sobre a Cruz, estende os braços e oferece ao Pai eterno o sacrifício da sua vida pela nossa salvação. Os algozes pregam-No com cravos e depois levantam a Cruz, deixando-O morrer de dor sobre aquele patíbulo infame.'**
+  String get viaSacra11Meditation;
+
+  /// No description provided for @viaSacra11Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu desprezado Jesus, pregai o meu coração aos vossos pés, para que permaneça sempre unido a Vós em amor e nunca mais Vos abandone. Eu Vos amo mais do que a mim mesmo; arrependo-me de todo o coração de Vos ter ofendido. Não permitais que eu torne a ofender-Vos; fazei que eu Vos ame sempre e disponde de mim segundo a vossa santa vontade.'**
+  String get viaSacra11Prayer;
+
+  /// No description provided for @viaSacra12Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'12ª Estação — Jesus morre na Cruz'**
+  String get viaSacra12Title;
+
+  /// No description provided for @viaSacra12Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como Jesus, após três horas de agonia na Cruz, consumido de dores, abandona o seu corpo ao peso dos tormentos, inclina a cabeça e morre por nós. (Ajoelha-se e faz-se breve silêncio).'**
+  String get viaSacra12Meditation;
+
+  /// No description provided for @viaSacra12Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó meu Jesus morto na Cruz, beijo com ternura o lenho em que morrestes por mim. Eu merecia, pelos meus pecados, uma morte desditosa; mas a vossa morte é a minha esperança. Pelos méritos da vossa morte, concedei-me a graça de morrer abraçado aos vossos pés e abrasado no vosso amor. Nas vossas mãos encomendo a minha alma. Eu Vos amo de todo o coração; arrependo-me de Vos ter ofendido; fazei que eu Vos ame sempre.'**
+  String get viaSacra12Prayer;
+
+  /// No description provided for @viaSacra13Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'13ª Estação — Jesus é descido da Cruz e entregue a sua Mãe'**
+  String get viaSacra13Title;
+
+  /// No description provided for @viaSacra13Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como, depois de expirar o Senhor, dois dos seus discípulos, José e Nicodemos, desceram-No da Cruz e depositaram-No nos braços da sua Mãe aflitíssima, que O recebeu com inefável ternura e O estreitou junto ao peito.'**
+  String get viaSacra13Meditation;
+
+  /// No description provided for @viaSacra13Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó Mãe das Dores, pelo amor deste Filho, aceitai-me por vosso servo e rogai por mim a Ele. E Vós, meu Redentor, já que morrestes por mim, fazei que eu Vos ame; porque nada mais desejo senão a Vós. Eu Vos amo, meu Jesus, e arrependo-me de Vos ter ofendido. Não permitais que eu me separe de Vós; fazei que eu Vos ame sempre e disponde de mim como Vos agradar.'**
+  String get viaSacra13Prayer;
+
+  /// No description provided for @viaSacra14Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'14ª Estação — Jesus é colocado no sepulcro'**
+  String get viaSacra14Title;
+
+  /// No description provided for @viaSacra14Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Considera como os discípulos levaram Jesus ao sepulcro; acompanhou-os a Mãe dolorosa e com suas próprias mãos O acomodou. Fecharam então o sepulcro e todos se retiraram.'**
+  String get viaSacra14Meditation;
+
+  /// No description provided for @viaSacra14Prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó meu Jesus sepultado, beijo a pedra que Vos encerra. Mas ao terceiro dia haveis de ressuscitar. Pela vossa gloriosa Ressurreição, peço-Vos que me façais ressuscitar glorioso convosco no último dia, para estar eternamente convosco no Céu, amando-Vos e louvando-Vos para sempre. Eu Vos amo e arrependo-me de Vos ter ofendido; não permitais que eu jamais me separe de Vós.'**
+  String get viaSacra14Prayer;
 }
 
 class _AppLocalizationsDelegate

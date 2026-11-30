@@ -4657,11 +4657,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Magnificat anima mea Dominum, et exsultavit spiritus meus in Deo salutari meo, quia respexit humilitatem ancillae suae; ecce enim ex hoc beatam me dicent omnes generationes.\n\nQuia fecit mihi magna qui potens est, et sanctum nomen eius, et misericordia eius in progenies et progenies timentibus eum.\n\nFecit potentiam in brachio suo, dispersit superbos mente cordis sui; deposuit potentes de sede et exaltavit humiles; esurientes implevit bonis et divites dimisit inanes.\n\nSuscepit Israel puerum suum, recordatus misericordiae suae, sicut locutus est ad patres nostros, Abraham et semini eius in saecula.';
 
   @override
-  String get prayerViaSacraTitle => 'Stations of the Cross';
+  String get prayerViaSacraTitle =>
+      'Stations of the Cross (St. Alphonsus Liguori)';
 
   @override
   String get prayerViaSacraContent =>
-      'At each station, say:\nV. We adore you, O Christ, and we bless you.\nR. Because by your holy Cross you have redeemed the world.\n\n1st Station – Jesus is condemned to death\nInnocent Jesus, you accept the unjust sentence out of love for me.\n\n2nd Station – Jesus carries his cross\nLord, help me to carry my daily crosses with love.\n\n3rd Station – Jesus falls the first time\nWhen I fall into sin, lift me up, Lord.\n\n4th Station – Jesus meets his Mother\nMary, Mother of Sorrows, teach me to stay close to the cross.\n\n5th Station – Simon of Cyrene helps Jesus carry the cross\nMay I help those who suffer beside me.\n\n6th Station – Veronica wipes the face of Jesus\nEngrave your holy face upon my heart.\n\n7th Station – Jesus falls the second time\nDo not let discouragement overcome me.\n\n8th Station – Jesus consoles the women of Jerusalem\nGive me the grace to weep for my sins.\n\n9th Station – Jesus falls the third time\nGrant me perseverance to the end.\n\n10th Station – Jesus is stripped of his garments\nStrip me of attachment to passing things.\n\n11th Station – Jesus is nailed to the cross\nLord, nail my will to your love.\n\n12th Station – Jesus dies on the cross\nThank you, Jesus, for giving yourself for me.\n\n13th Station – Jesus is taken down from the cross\nMary, receive me also in your arms.\n\n14th Station – Jesus is laid in the tomb\nMay I die to sin and rise with you.\n\nAt the end, say one Our Father, one Hail Mary and one Glory Be for the intentions of the Holy Father.';
+      'Traditional meditations and prayers by Saint Alphonsus Maria de Liguori (1761) to walk through the fourteen stations of the Passion of Our Lord Jesus Christ, with Preparatory and Concluding Prayers.';
 
   @override
   String get prayerDivineMercyChapletTitle => 'Chaplet of Divine Mercy';
@@ -6801,4 +6802,232 @@ class AppLocalizationsEn extends AppLocalizations {
   String novenaPeriod(String start, String end) {
     return '$start to $end';
   }
+
+  @override
+  String get viaSacraSubtitle => 'Meditations of Saint Alphonsus Liguori';
+
+  @override
+  String get viaSacraStepIntro => 'Preparatory Prayer';
+
+  @override
+  String get viaSacraStepFinal => 'Concluding Prayer';
+
+  @override
+  String viaSacraStationCounter(int current) {
+    return 'Station $current of 14';
+  }
+
+  @override
+  String get viaSacraJumpTitle => 'Go to a station';
+
+  @override
+  String get viaSacraAdorationV =>
+      'V/. We adore You, O Christ, and we praise You.';
+
+  @override
+  String get viaSacraAdorationR =>
+      'R/. Because by Your holy Cross You have redeemed the world.';
+
+  @override
+  String get viaSacraMeditationLabel => 'MEDITATION';
+
+  @override
+  String get viaSacraPrayerLabel => 'PRAYER';
+
+  @override
+  String get viaSacraStationClosing =>
+      'Pray: 1 Our Father, 1 Hail Mary, and 1 Glory Be.\n\nV/. Have mercy on us, O Lord.\nR/. Have mercy on us.\nV/. May the souls of the faithful departed, through the mercy of God, rest in peace.\nR/. Amen.';
+
+  @override
+  String get viaSacraStabatVerse =>
+      'Holy Mother, pierce me through; in my heart each wound renew of my Savior crucified.';
+
+  @override
+  String get viaSacraIntroTitle => 'Preparatory Prayer (Act of Contrition)';
+
+  @override
+  String get viaSacraIntroBody =>
+      'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\nMy Lord Jesus Christ, You have made this journey to die for me with love unutterable, and I have so many times unworthily abandoned You. But now I love You with my whole heart, and because I love You I repent sincerely for ever having offended You. Pardon me, my God, and permit me to accompany You on this sorrowful journey.\n\nYou go to die for love of me; I wish also, my beloved Redeemer, to die for love of You. My Jesus, I will live and die always united to You.';
+
+  @override
+  String get viaSacraFinalTitle => 'Concluding Prayer before Jesus Crucified';
+
+  @override
+  String get viaSacraFinalBody =>
+      'Look down upon me, good and gentle Jesus, while before Your face I humbly kneel and, with burning soul, pray and beseech You to fix deep in my heart lively sentiments of faith, hope, and charity, true contrition for my sins, and a firm purpose of amendment; while I contemplate with great love and tender pity Your five wounds, pondering over them within me, and calling to mind the words which David Your prophet said of You, my Jesus: \"They have pierced my hands and my feet; they have numbered all my bones.\" Amen.';
+
+  @override
+  String get viaSacraFinalIntentions =>
+      'To conclude the Stations of the Cross, pray 1 Our Father, 1 Hail Mary, and 1 Glory Be for the intentions of the Sovereign Pontiff.';
+
+  @override
+  String get viaSacraPrevButton => 'Previous';
+
+  @override
+  String get viaSacraNextButton => 'Next';
+
+  @override
+  String get viaSacraFinishButton => 'Finish Stations';
+
+  @override
+  String get viaSacraCompletedSnack =>
+      'Stations of the Cross completed and recorded in your Garden!';
+
+  @override
+  String get viaSacra1Title => '1st Station — Jesus is condemned to death';
+
+  @override
+  String get viaSacra1Meditation =>
+      'Consider how Jesus, after having been scourged and crowned with thorns, was unjustly condemned by Pilate to die on the Cross.';
+
+  @override
+  String get viaSacra1Prayer =>
+      'My adorable Jesus, it was not Pilate, but my sins that condemned You to die. I beseech You, by the merits of this sorrowful journey, to assist my soul in its journey toward eternity. I love You, my beloved Jesus, more than myself; I repent with my whole heart of having offended You. Never permit me to separate myself from You again. Grant that I may love You always, and then do with me what You will.';
+
+  @override
+  String get viaSacra2Title => '2nd Station — Jesus carries His Cross';
+
+  @override
+  String get viaSacra2Meditation =>
+      'Consider how Jesus, in making this journey with the Cross on His shoulders, thought of us, and offered for us to His Father the death He was about to undergo.';
+
+  @override
+  String get viaSacra2Prayer =>
+      'My most beloved Jesus, I embrace all the tribulations You have destined for me until death. I beseech You, by the merits of the pain You suffered in carrying Your Cross, to give me the necessary help to carry mine with perfect patience and resignation. I love You, Jesus my love; I repent of having offended You. Never permit me to separate myself from You again. Grant that I may love You always, and then do with me what You will.';
+
+  @override
+  String get viaSacra3Title => '3rd Station — Jesus falls the first time';
+
+  @override
+  String get viaSacra3Meditation =>
+      'Consider this first fall of Jesus under His Cross. His flesh was torn by the scourges, His head crowned with thorns, and He had lost so much blood that He could scarcely walk; weakened by suffering, He fell several times along the way.';
+
+  @override
+  String get viaSacra3Prayer =>
+      'My beloved Jesus, it is not the weight of the Cross, but my sins, which have made You suffer so much pain. By the merits of this first fall, deliver me from the misfortune of falling into mortal sin. I love You, O my Jesus, with my whole heart; I repent of having offended You. Never permit me to offend You again. Grant that I may love You always, and then do with me what You will.';
+
+  @override
+  String get viaSacra4Title => '4th Station — Jesus meets His afflicted Mother';
+
+  @override
+  String get viaSacra4Meditation =>
+      'Consider the meeting of the Son and the Mother on this journey. Jesus and Mary looked at each other, and their looks became as so many arrows to wound those hearts which loved each other so tenderly.';
+
+  @override
+  String get viaSacra4Prayer =>
+      'My most loving Jesus, by the sorrow You experienced in this meeting, grant me the grace of a truly devoted love for Your most holy Mother. And you, my Queen, who were overwhelmed with sorrow, obtain for me by your intercession a continual and tender remembrance of the Passion of your Son. I love You, Jesus my love; I repent of ever having offended You. Never permit me to separate myself from You again.';
+
+  @override
+  String get viaSacra5Title =>
+      '5th Station — Simon of Cyrene helps Jesus carry His Cross';
+
+  @override
+  String get viaSacra5Meditation =>
+      'Consider how the executioners, seeing that at each step Jesus from weakness was on the point of expiring, and fearing that He would die on the way when they wished Him to die the ignominious death of the Cross, constrained Simon the Cyrenian to carry the Cross behind our Lord.';
+
+  @override
+  String get viaSacra5Prayer =>
+      'My most sweet Jesus, I will not refuse the Cross as the Cyrenian did; I accept it, I embrace it. I accept in particular the death You have destined for me, with all the pains which may accompany it; I unite it to Your death, I offer it to You. You have died for love of me; I will die for love of You, and to please You. Help me by Your grace. I love You, Jesus my love; I repent of having offended You; grant that I may love You always.';
+
+  @override
+  String get viaSacra6Title => '6th Station — Veronica wipes the face of Jesus';
+
+  @override
+  String get viaSacra6Meditation =>
+      'Consider how the holy woman named Veronica, seeing Jesus so afflicted and His face bathed in sweat and blood, presented Him with a towel, with which He wiped His adorable face, leaving on it the impression of His holy countenance.';
+
+  @override
+  String get viaSacra6Prayer =>
+      'My most beloved Jesus, Your face was beautiful before, but in this journey it has lost all its beauty, and wounds and blood have disfigured it. Alas! my soul also was once beautiful when it received Your grace in Baptism; but I have disfigured it since by my sins. You alone, my Redeemer, can restore it to its former beauty. Do this by Your Passion, O Jesus. I repent of having offended You; never permit me to separate myself from You.';
+
+  @override
+  String get viaSacra7Title => '7th Station — Jesus falls the second time';
+
+  @override
+  String get viaSacra7Meditation =>
+      'Consider the second fall of Jesus under the Cross—a fall which renews the pain of all the wounds of the head and members of our afflicted Lord.';
+
+  @override
+  String get viaSacra7Prayer =>
+      'My most gentle Jesus, how many times You have pardoned me, and how many times have I fallen again and begun again to offend You! Oh, by the merits of this new fall, give me the necessary helps to persevere in Your grace until death. Grant that in all temptations which assail me I may always commend myself to You. I love You, Jesus my love, with my whole heart; I repent of having offended You.';
+
+  @override
+  String get viaSacra8Title =>
+      '8th Station — Jesus consoles the women of Jerusalem';
+
+  @override
+  String get viaSacra8Meditation =>
+      'Consider how those women wept with compassion at seeing Jesus in such a pitiable state, streaming with blood as He walked along. But Jesus said to them: \"Weep not for me, but for your children.\"';
+
+  @override
+  String get viaSacra8Prayer =>
+      'My Jesus, laden with sorrows, I weep for the offenses I have committed against You, because of the pains they have deserved, and still more because of the displeasure they have caused You, who have loved me so much. It is Your love, more than the fear of hell, which causes me to weep for my sins. My Jesus, I love You more than myself; I repent of having offended You. Never permit me to separate myself from You again.';
+
+  @override
+  String get viaSacra9Title => '9th Station — Jesus falls the third time';
+
+  @override
+  String get viaSacra9Meditation =>
+      'Consider the third fall of Jesus Christ. His weakness was extreme, and the cruelty of His executioners was excessive, who tried to hasten His steps when He had scarcely strength to move.';
+
+  @override
+  String get viaSacra9Prayer =>
+      'Ah, my outraged Jesus, by the merits of the weakness You suffered in going to Calvary, give me strength sufficient to conquer all human respect and all my wicked passions, which have led me to despise Your friendship. I love You, Jesus my love, with my whole heart; I repent of having offended You. Never permit me to separate myself from You again; grant that I may love You always.';
+
+  @override
+  String get viaSacra10Title =>
+      '10th Station — Jesus is stripped of His garments';
+
+  @override
+  String get viaSacra10Meditation =>
+      'Consider the violence with which the executioners stripped Jesus. His inner garments adhered to His torn flesh, and they dragged them off so roughly that the skin came with them. Compassionate your Savior thus cruelly treated, and say to Him:';
+
+  @override
+  String get viaSacra10Prayer =>
+      'My innocent Jesus, by the merits of the torment You have felt, help me to strip myself of all affection to things of earth, in order that I may place all my love in You, who are so worthy of my love. I love You, O Jesus, with my whole heart; I repent of having offended You. Never permit me to separate myself from You again; grant that I may love You always.';
+
+  @override
+  String get viaSacra11Title => '11th Station — Jesus is nailed to the Cross';
+
+  @override
+  String get viaSacra11Meditation =>
+      'Consider how Jesus, after being thrown on the Cross, extended His hands and offered to His Eternal Father the sacrifice of His life for our salvation. The executioners fastened Him with nails, and then, raising the Cross, allowed Him to die with anguish on this infamous gibbet.';
+
+  @override
+  String get viaSacra11Prayer =>
+      'My Jesus, loaded with contempt, nail my heart to Your feet, that it may ever remain there, to love You and never quit You again. I love You more than myself; I repent of having offended You. Never permit me to offend You again. Grant that I may love You always, and then do with me what You will.';
+
+  @override
+  String get viaSacra12Title => '12th Station — Jesus dies on the Cross';
+
+  @override
+  String get viaSacra12Meditation =>
+      'Consider how Your Jesus, after three hours of agony on the Cross, consumed at length with anguish, abandons Himself to the weight of His body, bows His head, and dies. (Kneel and pause in silence).';
+
+  @override
+  String get viaSacra12Prayer =>
+      'O my dying Jesus, I kiss devoutly the Cross on which You died for love of me. I have merited by my sins to die a miserable death, but Your death is my hope. Ah, by the merits of Your death, give me grace to die embracing Your feet and burning with love for You. I commit my soul into Your hands. I love You with my whole heart; I repent of ever having offended You; grant that I may love You always.';
+
+  @override
+  String get viaSacra13Title =>
+      '13th Station — Jesus is taken down from the Cross';
+
+  @override
+  String get viaSacra13Meditation =>
+      'Consider how, after the death of our Lord, two of His disciples, Joseph and Nicodemus, took Him down from the Cross and placed Him in the arms of His afflicted Mother, who received Him with unutterable tenderness and pressed Him to her bosom.';
+
+  @override
+  String get viaSacra13Prayer =>
+      'O Mother of Sorrows, for the love of this Son, accept me for your servant, and pray to Him for me. And You, my Redeemer, since You have died for me, permit me to love You; for I wish but You, and nothing more. I love You, my Jesus, and I repent of ever having offended You. Never permit me to separate myself from You again; grant that I may love You always, and then do with me what You will.';
+
+  @override
+  String get viaSacra14Title => '14th Station — Jesus is laid in the sepulchre';
+
+  @override
+  String get viaSacra14Meditation =>
+      'Consider how the disciples carried the body of Jesus to bury it, accompanied by His holy Mother, who arranged it in the sepulchre with her own hands. They then closed the tomb, and all withdrew.';
+
+  @override
+  String get viaSacra14Prayer =>
+      'Ah, my buried Jesus, I kiss the stone that encloses You. But You rose again the third day. I beseech You, by Your glorious Resurrection, make me rise glorious with You at the last day, to be always united with You in heaven, to praise You and love You forever. I love You, and I repent of ever having offended You. Never permit me to separate myself from You again.';
 }

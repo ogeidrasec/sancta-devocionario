@@ -4,6 +4,7 @@ import 'package:sanctaconscientia/pages/exame_diario_page.dart';
 import 'package:sanctaconscientia/pages/luta_tentacoes_page.dart';
 import 'package:sanctaconscientia/pages/rosary_prayer_page.dart';
 import 'package:sanctaconscientia/pages/rosary_mysteries_page.dart';
+import 'package:sanctaconscientia/pages/via_sacra_page.dart';
 
 class PrayerData {
   static MysteryType getTodaysMystery() {
@@ -504,6 +505,7 @@ class PrayerData {
         'title': l10n.prayerViaSacraTitle,
         'content': l10n.prayerViaSacraContent,
         'icon': Icons.directions_walk,
+        'route': (context) => const ViaSacraPage(prayerId: 'via_sacra'),
         'category': 'devotions'
       },
       {
