@@ -12071,7 +12071,7 @@ abstract class AppLocalizations {
   /// No description provided for @memorialConsolataBody.
   ///
   /// In pt, this message translates to:
-  /// **'Irmã Consolata Betrone (1903–1946), religiosa capuchinha italiana de vida mística voltada ao amor confessional e reparador a Jesus, difundiu a jaculatória:\n\n\"Jesus, Maria, eu vos amo. Salvai almas.\"\n\nNa tradição devocional transmitida por Dona Julieta, essa oração breve e confiante era repetida com frequência como um ato de amor voltado ao sufrágio das almas necessitadas de purificação.'**
+  /// **'Irmã Consolata Betrone (1903–1946), religiosa capuchinha italiana de vida mística voltada ao amor confiante e reparador a Jesus, difundiu a jaculatória:\n\n\"Jesus, Maria, eu vos amo. Salvai almas.\"\n\nNa tradição devocional transmitida por Dona Julieta, essa oração breve e confiante era repetida com frequência como um ato de amor voltado ao sufrágio das almas necessitadas de purificação.'**
   String get memorialConsolataBody;
 
   /// No description provided for @memorialFaithTitle.
