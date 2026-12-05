@@ -12,6 +12,7 @@ import 'package:sanctaconscientia/pages/novena_detail_page.dart';
 import 'package:sanctaconscientia/data/novena_data.dart';
 import 'package:sanctaconscientia/widgets/novena_suggestion_card.dart';
 import 'package:sanctaconscientia/data/novena_feasts.dart';
+import 'package:sanctaconscientia/pages/memorial_julieta_page.dart';
 import 'package:sanctaconscientia/utils/content_search.dart';
 import 'package:sanctaconscientia/widgets/search_field.dart';
 
@@ -90,6 +91,9 @@ class _NovenaHomePageState extends State<NovenaHomePage> {
                 if (_query.trim().isNotEmpty)
                   ..._searchResults(context, l10n)
                 else ...[
+                // Homenagem: Novena das 90 Almas, em memória de Julieta
+                const _MemorialCard(),
+                const SizedBox(height: 16),
                 const NovenaSuggestions(),
                 if (active.isNotEmpty) ...[
                   _sectionLabel(l10n.novenasInProgress),
@@ -149,6 +153,78 @@ class _NovenaHomePageState extends State<NovenaHomePage> {
           ),
         ),
       );
+}
+
+/// Cartão especial da homenagem a Julieta Perpétuo de Souza: abre a página
+/// com a história dela e a Novena das 90 Almas.
+class _MemorialCard extends StatelessWidget {
+  const _MemorialCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    const c = MemorialJulietaPage.color;
+    return Container(
+      key: const ValueKey('memorial_card'),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [c, Color.lerp(c, Colors.black, 0.35)!],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [BoxShadow(color: c.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 4))],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MemorialJulietaPage())),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.15),
+                    border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.7)),
+                  ),
+                  child: const Icon(Icons.local_fire_department, color: AppColors.accentGold, size: 28),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.memorialCardTag.toUpperCase(),
+                        style: const TextStyle(fontSize: 11, letterSpacing: 1.3, fontWeight: FontWeight.w700, color: AppColors.accentGold),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.memorialCardTitle,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.memorialCardSubtitle,
+                        style: TextStyle(fontSize: 13, height: 1.35, color: Colors.white.withValues(alpha: 0.88)),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Icon(Icons.chevron_right, color: Colors.white),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Mensagem curta quando nenhuma novena está em andamento.

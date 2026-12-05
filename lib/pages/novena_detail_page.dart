@@ -8,6 +8,8 @@ import 'package:intl/intl.dart';
 import 'package:sanctaconscientia/data/novena_data.dart';
 import 'package:sanctaconscientia/models/novena_content.dart';
 import 'package:sanctaconscientia/widgets/inner_page.dart';
+import 'package:sanctaconscientia/widgets/jaculatory_counter.dart';
+import 'package:sanctaconscientia/pages/memorial_julieta_page.dart';
 
 class NovenaDetailPage extends StatefulWidget {
   final String novenaId;
@@ -387,6 +389,15 @@ class _NovenaDetailPageState extends State<NovenaDetailPage> {
               Icons.church,
             ),
           ],
+          // Novena das 90 Almas: contador das 10 jaculatórias do dia
+          if (novenaContent.id == NovenaData.almas90Id) ...[
+            const SizedBox(height: 20),
+            JaculatoryCounter(
+              day: day,
+              runKey: _almasRunKey(context),
+              color: MemorialJulietaPage.color,
+            ),
+          ],
           
           // Closing Prayer (only show if not empty)
           if (novenaContent.closingPrayer.isNotEmpty) ...[
@@ -401,6 +412,13 @@ class _NovenaDetailPageState extends State<NovenaDetailPage> {
         ],
       ),
     );
+  }
+
+  /// Chave da novena das 90 Almas em andamento (a data de início): as
+  /// contagens recomeçam quando a pessoa reza a novena de novo.
+  String _almasRunKey(BuildContext context) {
+    final start = Provider.of<PrayerProvider>(context, listen: false).getNovenaStartDate(NovenaData.almas90Id);
+    return start == null ? 'livre' : DateFormat('yyyyMMdd').format(start);
   }
 
   Widget _buildPrayerSection(String label, String content, IconData icon) {

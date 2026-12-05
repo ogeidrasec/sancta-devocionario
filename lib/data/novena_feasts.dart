@@ -82,6 +82,10 @@ class NovenaFeasts {
         return DateTime(y, 10, 2);
       case 'novena_guadalupe':
         return DateTime(y, 12, 12);
+      // Em memória de Julieta Perpétuo de Souza: termina na véspera do
+      // aniversário de falecimento (25 de janeiro).
+      case 'novena_90_almas':
+        return DateTime(y, 1, 25);
     }
     return null;
   }
@@ -136,6 +140,7 @@ class NovenaFeasts {
     'novena_cristo_rei',
     'novena_anjos_guarda',
     'novena_guadalupe',
+    'novena_90_almas',
   ];
 
   /// Novenas cujo início ideal (festa − 9 dias) cai de [lookBackDays] dias atrás

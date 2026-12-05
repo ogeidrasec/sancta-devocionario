@@ -7122,4 +7122,153 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get novenaGuadalupeDay9Meditation =>
       'Desde então, milhões de pessoas abraçaram a fé em Cristo. A Virgem de Guadalupe foi proclamada Padroeira das Américas, e Juan Diego foi canonizado. Ó Mãe, que vos fizestes uma de nós e falastes a língua do vosso povo, reuni todos os povos na única família de Deus e levai-nos ao vosso Filho.';
+
+  @override
+  String get memorialCardTag => 'Em memória';
+
+  @override
+  String get memorialCardTitle => 'Novena das 90 Almas';
+
+  @override
+  String get memorialCardSubtitle =>
+      'Em memória de Julieta Perpétuo de Souza († 2017), que rezava sem cessar pelas almas e pela salvação de toda a sua descendência.';
+
+  @override
+  String get memorialPageTitle => 'Julieta Perpétuo de Souza';
+
+  @override
+  String get memorialPageSubtitle => '† 25 de janeiro de 2017';
+
+  @override
+  String get memorialWhoTitle => 'Quem foi Julieta Perpétuo de Souza';
+
+  @override
+  String get memorialWhoBody =>
+      'Julieta Perpétuo de Souza (falecida em 25 de janeiro de 2017) foi mãe de 21 filhos, dos quais 11 viveram por muitos anos e deram origem a dezenas de descendentes. Ao lado do esposo, Geraldo da Costa Lemos (falecido em 7 de janeiro de 2001), viveu uma existência marcada pela oração constante, pelo trabalho, pela criação dos filhos e pela intercessão fervorosa pelas almas do purgatório.\n\nEla ensinava que todos deviam rezar muito e participar, ao menos aos domingos e dias santos, da Santa Missa, recordando ser este o acontecimento mais importante do mundo. Corrigia com amor sincero, sem soberba, os que rezavam pouco, movida pelo desejo ardente de alcançar a salvação de toda a sua descendência: filhos, netos e bisnetos.\n\nQuando sofreu um mal súbito ao fim da vida, seu último gesto foi beijar a cruz, repetindo o exemplo de sua própria mãe. À hora da partida, Elisa de Souza Coelho, mãe de Dona Julieta, beijou um crucifixo de madeira em casa e, conforme a memória transmitida na família, proferiu palavras semelhantes a: \"Venham, meus filhos. Fecham as portas e as janelas, e venham. Aqui é muito bonito...\", entregando-se aos braços do Pai.';
+
+  @override
+  String get memorialConsolataTitle => 'Irmã Consolata Betrone e a jaculatória';
+
+  @override
+  String get memorialConsolataBody =>
+      'Irmã Consolata Betrone (1903–1946), religiosa capuchinha italiana de vida mística voltada ao amor confessional e reparador a Jesus, difundiu a jaculatória:\n\n\"Jesus, Maria, eu vos amo. Salvai almas.\"\n\nNa tradição devocional transmitida por Dona Julieta, essa oração breve e confiante era repetida com frequência como um ato de amor voltado ao sufrágio das almas necessitadas de purificação.';
+
+  @override
+  String get memorialFaithTitle => 'Compreensão da fé e da teologia católica';
+
+  @override
+  String get memorialFaithBody =>
+      'Sufrágio e comunhão dos santos: rezar pelos falecidos é uma obra de misericórdia espiritual ensinada pela Igreja (cf. 2Mac 12,46 e Catecismo da Igreja Católica, n. 1032). Pela comunhão dos santos, as orações dos fiéis na terra podem obter alívio, purificação e descanso eterno para as almas do purgatório.\n\nMeta devocional e prudência doutrinal: a meta de 90 almas, obtida por 10 repetições diárias ao longo de 9 dias, funciona como um compromisso concreto de constância e confiança na misericórdia divina. A teologia católica distingue entre revelações públicas e revelações particulares, e ensina que a aplicação dos sufrágios pertence à justiça e à misericórdia de Deus, não havendo contagem matemática garantida de que cada repetição libere isoladamente uma alma específica.\n\nIntenção pelos familiares e por outras almas: em consonância com o zelo de Dona Julieta pela própria descendência, a novena dirige-se em primeiro lugar aos parentes e familiares, vivos ou falecidos, de quem a reza, estendendo-se também a todas as demais almas do purgatório.';
+
+  @override
+  String get memorialPrayButton => 'Rezar a novena';
+
+  @override
+  String get novena90AlmasTitle => 'Novena das 90 Almas';
+
+  @override
+  String get novena90AlmasDesc =>
+      'Em memória de Julieta Perpétuo de Souza. Pelos familiares de quem reza e pelas almas do purgatório, com a jaculatória da Irmã Consolata Betrone, 10 vezes ao dia.';
+
+  @override
+  String get novena90AlmasOpening =>
+      'Senhor nosso Deus e Pai de misericórdia, nós Vos bendizemos pela vida de oração, de trabalho e de entrega de Julieta Perpétuo de Souza e Geraldo da Costa Lemos, e pela fé simples e confiante de Elisa de Souza Coelho ao beijar o crucifixo na hora da partida.\n\nOlhai com bondade para as nossas famílias e para todas as gerações que nos antecedem e nos seguem. Concedei-nos amar a Santa Missa como o centro da vida cristã, perseverar na oração e exercer a caridade fraterna com humildade e zelo pelas almas.\n\nPor intercessão da Virgem Maria e na confiança da espiritualidade difundida por Irmã Consolata Betrone, acolhei as preces destes nove dias pelos familiares de quem reza e pelas almas do purgatório. Amém.';
+
+  @override
+  String get novena90AlmasPrayers =>
+      'Reze com calma, atenção e confiança 10 vezes ao dia, completando 90 repetições ao término dos 9 dias, oferecendo cada prece pelos familiares e pelas almas do purgatório segundo a misericórdia de Deus:\n\n\"Jesus, Maria, eu vos amo. Salvai almas.\"';
+
+  @override
+  String get novena90AlmasClosing =>
+      'Ó Maria, Mãe da Igreja e Consoladora dos aflitos, e Jesus, Salvador misericordioso, recebei as orações destes nove dias. Pelos méritos da Paixão de Cristo, pela intercessão dos santos e pela memória piedosa de Julieta Perpétuo de Souza e Geraldo da Costa Lemos, aliviai e libertai as almas do purgatório, especialmente as dos familiares de quem reza, e guardai a todos na graça de Deus.\n\nPai-Nosso, Ave-Maria e Glória ao Pai.\n\nDai-lhes, Senhor, o descanso eterno, e brilhe para elas a Vossa luz. Descansem em paz. Amém.';
+
+  @override
+  String get jaculatoryCounterTitle => 'Jaculatória de hoje';
+
+  @override
+  String get jaculatoryCounterText => 'Jesus, Maria, eu vos amo. Salvai almas.';
+
+  @override
+  String get jaculatoryCounterTap => 'Toque a cada vez que rezar';
+
+  @override
+  String jaculatoryCounterToday(int count) {
+    return '$count de 10 hoje';
+  }
+
+  @override
+  String jaculatoryCounterTotal(int count) {
+    return '$count de 90 na novena';
+  }
+
+  @override
+  String get jaculatoryCounterDone => 'As 10 de hoje foram rezadas.';
+
+  @override
+  String get jaculatoryCounterUndo => 'Desfazer';
+
+  @override
+  String get novena90AlmasDay1Title => '1º Dia - A centralidade da Santa Missa';
+
+  @override
+  String get novena90AlmasDay1Meditation =>
+      'Dona Julieta afirmava que a Missa é o acontecimento mais importante do mundo. Peçamos a graça de participar com reverência aos domingos, dias santos e sempre que possível, unindo cada Eucaristia à salvação das famílias e das almas.';
+
+  @override
+  String get novena90AlmasDay2Title => '2º Dia - A escola de oração no lar';
+
+  @override
+  String get novena90AlmasDay2Meditation =>
+      'Ao lado de Geraldo da Costa Lemos, ela fez da vida familiar um espaço de oração e trabalho. Peçamos que os lares cristãos sejam lugares de fé viva, perdão e busca sincera de Deus.';
+
+  @override
+  String get novena90AlmasDay3Title => '3º Dia - O zelo amoroso pelas almas';
+
+  @override
+  String get novena90AlmasDay3Meditation =>
+      'A exortação que ela dirigia aos que rezavam pouco nascia do amor e do cuidado pela salvação dos seus. Peçamos um coração vigilante, humilde e zeloso pelos parentes e próximos.';
+
+  @override
+  String get novena90AlmasDay4Title => '4º Dia - A comunhão entre gerações';
+
+  @override
+  String get novena90AlmasDay4Meditation =>
+      'Filhos, netos e bisnetos formam uma corrente de fé. Rezemos pelos familiares já falecidos e pelos que ainda caminham na terra, para que todos alcancem a glória de Deus.';
+
+  @override
+  String get novena90AlmasDay5Title =>
+      '5º Dia - O beijo na cruz e a confiança final';
+
+  @override
+  String get novena90AlmasDay5Meditation =>
+      'Elisa de Souza Coelho beijou o crucifixo de madeira e partiu em paz, e Julieta repetiu o gesto no fim da vida. Peçamos a graça de amar a cruz de Cristo em vida e de confiar a alma a Ele na hora da morte.';
+
+  @override
+  String get novena90AlmasDay6Title =>
+      '6º Dia - Misericórdia pelas almas do purgatório';
+
+  @override
+  String get novena90AlmasDay6Meditation =>
+      'Confiando na infinita bondade de Deus, peçamos que apresse a purificação das almas que sofrem, em especial as dos familiares mais necessitados de sufrágio.';
+
+  @override
+  String get novena90AlmasDay7Title => '7º Dia - A simplicidade do Ato de Amor';
+
+  @override
+  String get novena90AlmasDay7Meditation =>
+      'Uma oração breve pode acompanhar o cotidiano. Aprendamos a oferecer tarefas simples e momentos de fadiga como atos de amor a Jesus e a Maria.';
+
+  @override
+  String get novena90AlmasDay8Title => '8º Dia - Perseverança na caminhada';
+
+  @override
+  String get novena90AlmasDay8Meditation =>
+      'A novena pede constância por nove dias. Peçamos fidelidade diária, com atenção e fervor, mantendo viva a esperança cristã.';
+
+  @override
+  String get novena90AlmasDay9Title => '9º Dia - A paz na casa do Pai';
+
+  @override
+  String get novena90AlmasDay9Meditation =>
+      'Recordando o gesto sereno de Elisa de Souza Coelho ao partir, concluamos entregando nas mãos de Jesus e de Maria os familiares de quem reza, as almas do purgatório e a salvação eterna de cada um.';
 }

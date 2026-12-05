@@ -38,6 +38,7 @@ import 'package:sanctaconscientia/pages/plano_vida/historico_tab.dart';
 import 'package:sanctaconscientia/pages/plano_vida/lembretes_tab.dart';
 import 'package:sanctaconscientia/pages/novena_detail_page.dart';
 import 'package:sanctaconscientia/pages/novena_home_page.dart';
+import 'package:sanctaconscientia/pages/memorial_julieta_page.dart';
 import 'package:sanctaconscientia/pages/rosary_mysteries_page.dart';
 import 'package:sanctaconscientia/pages/rosary_prayer_page.dart';
 import 'package:sanctaconscientia/pages/exame_diario_page.dart';
@@ -131,6 +132,8 @@ void main() {
     'novenas': () => const NovenaHomePage(),
     'novena_detalhe': () => Builder(
         builder: (c) => NovenaDetailPage(novenaId: NovenaData.getAllNovenas(c).first.id)),
+    'memorial': () => const MemorialJulietaPage(),
+    'novena_almas': () => const NovenaDetailPage(novenaId: 'novena_90_almas'),
     'terco': () => const RosaryMysteriesPage(),
     'terco_rezando': () => const RosaryPrayerPage(mysteryType: MysteryType.joyful),
     'terco_dolorosos': () => const RosaryPrayerPage(mysteryType: MysteryType.sorrowful),

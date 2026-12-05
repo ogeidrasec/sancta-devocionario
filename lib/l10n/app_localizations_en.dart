@@ -7116,4 +7116,157 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get novenaGuadalupeDay9Meditation =>
       'From then on, millions of people embraced faith in Christ. The Virgin of Guadalupe was proclaimed Patroness of the Americas, and Juan Diego was canonized. O Mother, who became one of us and spoke the language of your people, gather all peoples into the one family of God and lead us to your Son.';
+
+  @override
+  String get memorialCardTag => 'In memory';
+
+  @override
+  String get memorialCardTitle => 'Novena of the 90 Souls';
+
+  @override
+  String get memorialCardSubtitle =>
+      'In memory of Julieta Perpétuo de Souza († 2017), who prayed unceasingly for the souls and for the salvation of all her descendants.';
+
+  @override
+  String get memorialPageTitle => 'Julieta Perpétuo de Souza';
+
+  @override
+  String get memorialPageSubtitle => '† January 25, 2017';
+
+  @override
+  String get memorialWhoTitle => 'Who was Julieta Perpétuo de Souza';
+
+  @override
+  String get memorialWhoBody =>
+      'Julieta Perpétuo de Souza (died January 25, 2017) was the mother of 21 children, 11 of whom lived for many years and gave rise to dozens of descendants. With her husband, Geraldo da Costa Lemos (died January 7, 2001), she lived a life marked by constant prayer, work, the raising of her children and fervent intercession for the souls in purgatory.\n\nShe taught that everyone should pray much and attend Holy Mass at least on Sundays and holy days, recalling that it is the most important event in the world. She corrected those who prayed little with sincere love, without pride, moved by an ardent desire for the salvation of all her descendants: children, grandchildren and great-grandchildren.\n\nWhen she suffered a sudden illness at the end of her life, her last gesture was to kiss the cross, following the example of her own mother. At the hour of her passing, Elisa de Souza Coelho, Dona Julieta\'s mother, kissed a wooden crucifix at home and, according to the memory handed down in the family, said words like: \"Come, my children. Close the doors and the windows, and come. It is very beautiful here...\", giving herself into the arms of the Father.';
+
+  @override
+  String get memorialConsolataTitle =>
+      'Sister Consolata Betrone and the aspiration';
+
+  @override
+  String get memorialConsolataBody =>
+      'Sister Consolata Betrone (1903–1946), an Italian Capuchin nun of mystical life devoted to confident and reparative love of Jesus, spread the aspiration:\n\n\"Jesus, Mary, I love you. Save souls.\"\n\nIn the devotional tradition handed down by Dona Julieta, this short and trusting prayer was repeated often as an act of love offered for the souls in need of purification.';
+
+  @override
+  String get memorialFaithTitle =>
+      'Understanding the Catholic faith and theology';
+
+  @override
+  String get memorialFaithBody =>
+      'Suffrage and the communion of saints: praying for the dead is a spiritual work of mercy taught by the Church (cf. 2 Mac 12:46 and Catechism of the Catholic Church, no. 1032). Through the communion of saints, the prayers of the faithful on earth can obtain relief, purification and eternal rest for the souls in purgatory.\n\nDevotional goal and doctrinal prudence: the goal of 90 souls, reached by 10 repetitions a day over 9 days, is a concrete commitment to perseverance and trust in divine mercy. Catholic theology distinguishes between public and private revelation, and teaches that the application of suffrages belongs to the justice and mercy of God; there is no guaranteed mathematical count by which each repetition frees one specific soul.\n\nIntention for relatives and other souls: in keeping with Dona Julieta\'s zeal for her own descendants, the novena is offered first for the relatives, living or dead, of the one who prays it, and extends to all the other souls in purgatory.';
+
+  @override
+  String get memorialPrayButton => 'Pray the novena';
+
+  @override
+  String get novena90AlmasTitle => 'Novena of the 90 Souls';
+
+  @override
+  String get novena90AlmasDesc =>
+      'In memory of Julieta Perpétuo de Souza. For the relatives of the one who prays and for the souls in purgatory, with Sister Consolata Betrone\'s aspiration, 10 times a day.';
+
+  @override
+  String get novena90AlmasOpening =>
+      'Lord our God and Father of mercy, we bless You for the life of prayer, work and self-giving of Julieta Perpétuo de Souza and Geraldo da Costa Lemos, and for the simple and trusting faith of Elisa de Souza Coelho as she kissed the crucifix at the hour of her passing.\n\nLook kindly on our families and on all the generations that came before us and will come after us. Grant us to love Holy Mass as the center of Christian life, to persevere in prayer and to practice fraternal charity with humility and zeal for souls.\n\nThrough the intercession of the Virgin Mary and trusting in the spirituality spread by Sister Consolata Betrone, receive the prayers of these nine days for the relatives of the one who prays and for the souls in purgatory. Amen.';
+
+  @override
+  String get novena90AlmasPrayers =>
+      'Pray calmly, attentively and with trust 10 times a day, completing 90 repetitions by the end of the 9 days, offering each prayer for your relatives and for the souls in purgatory according to God\'s mercy:\n\n\"Jesus, Mary, I love you. Save souls.\"';
+
+  @override
+  String get novena90AlmasClosing =>
+      'O Mary, Mother of the Church and Comforter of the afflicted, and Jesus, merciful Savior, receive the prayers of these nine days. By the merits of the Passion of Christ, through the intercession of the saints and the devout memory of Julieta Perpétuo de Souza and Geraldo da Costa Lemos, relieve and free the souls in purgatory, especially those of the relatives of the one who prays, and keep us all in the grace of God.\n\nOur Father, Hail Mary and Glory Be.\n\nEternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in peace. Amen.';
+
+  @override
+  String get jaculatoryCounterTitle => 'Today\'s aspiration';
+
+  @override
+  String get jaculatoryCounterText => 'Jesus, Mary, I love you. Save souls.';
+
+  @override
+  String get jaculatoryCounterTap => 'Tap each time you pray it';
+
+  @override
+  String jaculatoryCounterToday(int count) {
+    return '$count of 10 today';
+  }
+
+  @override
+  String jaculatoryCounterTotal(int count) {
+    return '$count of 90 in the novena';
+  }
+
+  @override
+  String get jaculatoryCounterDone => 'Today\'s 10 have been prayed.';
+
+  @override
+  String get jaculatoryCounterUndo => 'Undo';
+
+  @override
+  String get novena90AlmasDay1Title => 'Day 1 - The centrality of Holy Mass';
+
+  @override
+  String get novena90AlmasDay1Meditation =>
+      'Dona Julieta used to say that the Mass is the most important event in the world. Let us ask for the grace to take part reverently on Sundays, holy days and whenever possible, uniting each Eucharist to the salvation of families and souls.';
+
+  @override
+  String get novena90AlmasDay2Title => 'Day 2 - The school of prayer at home';
+
+  @override
+  String get novena90AlmasDay2Meditation =>
+      'Together with Geraldo da Costa Lemos, she made family life a place of prayer and work. Let us ask that Christian homes be places of living faith, forgiveness and a sincere search for God.';
+
+  @override
+  String get novena90AlmasDay3Title => 'Day 3 - Loving zeal for souls';
+
+  @override
+  String get novena90AlmasDay3Meditation =>
+      'The exhortation she gave to those who prayed little was born of love and care for the salvation of her own. Let us ask for a watchful, humble and zealous heart for our relatives and neighbors.';
+
+  @override
+  String get novena90AlmasDay4Title =>
+      'Day 4 - The communion between generations';
+
+  @override
+  String get novena90AlmasDay4Meditation =>
+      'Children, grandchildren and great-grandchildren form a chain of faith. Let us pray for our relatives who have died and for those still on their way on earth, that all may reach the glory of God.';
+
+  @override
+  String get novena90AlmasDay5Title =>
+      'Day 5 - The kiss on the cross and final trust';
+
+  @override
+  String get novena90AlmasDay5Meditation =>
+      'Elisa de Souza Coelho kissed the wooden crucifix and departed in peace, and Julieta repeated the gesture at the end of her life. Let us ask for the grace to love the cross of Christ in life and to entrust our soul to Him at the hour of death.';
+
+  @override
+  String get novena90AlmasDay6Title =>
+      'Day 6 - Mercy for the souls in purgatory';
+
+  @override
+  String get novena90AlmasDay6Meditation =>
+      'Trusting in God\'s infinite goodness, let us ask Him to hasten the purification of the suffering souls, especially those of relatives most in need of prayer.';
+
+  @override
+  String get novena90AlmasDay7Title =>
+      'Day 7 - The simplicity of the Act of Love';
+
+  @override
+  String get novena90AlmasDay7Meditation =>
+      'A short prayer can accompany everyday life. Let us learn to offer simple tasks and moments of weariness as acts of love to Jesus and Mary.';
+
+  @override
+  String get novena90AlmasDay8Title => 'Day 8 - Perseverance on the way';
+
+  @override
+  String get novena90AlmasDay8Meditation =>
+      'The novena asks for constancy for nine days. Let us ask for daily faithfulness, with attention and fervor, keeping Christian hope alive.';
+
+  @override
+  String get novena90AlmasDay9Title => 'Day 9 - Peace in the Father\'s house';
+
+  @override
+  String get novena90AlmasDay9Meditation =>
+      'Remembering Elisa de Souza Coelho\'s serene gesture as she departed, let us conclude by placing in the hands of Jesus and Mary the relatives of the one who prays, the souls in purgatory and the eternal salvation of each one.';
 }

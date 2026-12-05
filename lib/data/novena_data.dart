@@ -27,6 +27,7 @@ class NovenaData {
       _getCristoReiNovena(l10n),
       _getAnjosGuardaNovena(l10n),
       _getGuadalupeNovena(l10n),
+      _get90AlmasNovena(l10n),
     ];
   }
 
@@ -809,6 +810,35 @@ class NovenaData {
         NovenaDay(dayNumber: 7, title: l10n.novenaGuadalupeDay7Title, meditation: l10n.novenaGuadalupeDay7Meditation),
         NovenaDay(dayNumber: 8, title: l10n.novenaGuadalupeDay8Title, meditation: l10n.novenaGuadalupeDay8Meditation),
         NovenaDay(dayNumber: 9, title: l10n.novenaGuadalupeDay9Title, meditation: l10n.novenaGuadalupeDay9Meditation),
+      ],
+    );
+  }
+
+  /// Id da novena feita em memória de Julieta Perpétuo de Souza.
+  static const almas90Id = 'novena_90_almas';
+
+  /// Novena das 90 Almas, em memória de Julieta Perpétuo de Souza: a
+  /// jaculatória da Irmã Consolata Betrone, 10 vezes ao dia (veja
+  /// JaculatoryCounter e MemorialJulietaPage).
+  static NovenaContent _get90AlmasNovena(AppLocalizations l10n) {
+    return NovenaContent(
+      id: 'novena_90_almas',
+      title: l10n.novena90AlmasTitle,
+      description: l10n.novena90AlmasDesc,
+      icon: Icons.volunteer_activism,
+      openingPrayer: l10n.novena90AlmasOpening,
+      closingPrayer: l10n.novena90AlmasClosing,
+      prayerInstruction: l10n.novena90AlmasPrayers,
+      days: [
+        NovenaDay(dayNumber: 1, title: l10n.novena90AlmasDay1Title, meditation: l10n.novena90AlmasDay1Meditation),
+        NovenaDay(dayNumber: 2, title: l10n.novena90AlmasDay2Title, meditation: l10n.novena90AlmasDay2Meditation),
+        NovenaDay(dayNumber: 3, title: l10n.novena90AlmasDay3Title, meditation: l10n.novena90AlmasDay3Meditation),
+        NovenaDay(dayNumber: 4, title: l10n.novena90AlmasDay4Title, meditation: l10n.novena90AlmasDay4Meditation),
+        NovenaDay(dayNumber: 5, title: l10n.novena90AlmasDay5Title, meditation: l10n.novena90AlmasDay5Meditation),
+        NovenaDay(dayNumber: 6, title: l10n.novena90AlmasDay6Title, meditation: l10n.novena90AlmasDay6Meditation),
+        NovenaDay(dayNumber: 7, title: l10n.novena90AlmasDay7Title, meditation: l10n.novena90AlmasDay7Meditation),
+        NovenaDay(dayNumber: 8, title: l10n.novena90AlmasDay8Title, meditation: l10n.novena90AlmasDay8Meditation),
+        NovenaDay(dayNumber: 9, title: l10n.novena90AlmasDay9Title, meditation: l10n.novena90AlmasDay9Meditation),
       ],
     );
   }
