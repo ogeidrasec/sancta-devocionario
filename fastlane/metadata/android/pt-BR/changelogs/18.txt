@@ -1,0 +1,1 @@
+As fotos das abas ficam prontas já na abertura do app: trocar de aba não mostra mais o cabeçalho sem imagem.
