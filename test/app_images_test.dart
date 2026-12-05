@@ -41,4 +41,12 @@ void main() {
       expect(f.readAsStringSync().contains('cacheWidth: 900'), isFalse, reason: f.path);
     }
   });
+
+  test('a miniatura da homenagem usa o mesmo provider que é pré-carregado', () {
+    final card = File('lib/pages/novena_home_page.dart').readAsStringSync();
+    expect(card.contains('AppImages.memorialThumb()'), isTrue);
+    final images = File('lib/utils/app_images.dart').readAsStringSync();
+    expect(images.contains('precacheImage(memorialThumb()'), isTrue);
+    expect(AppImages.memorialThumb(), AppImages.memorialThumb(), reason: 'mesma chave de cache');
+  });
 }

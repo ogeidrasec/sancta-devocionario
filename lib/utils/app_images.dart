@@ -38,6 +38,15 @@ class AppImages {
   /// cabeçalho: só aparece no cartão e na página da homenagem.
   static const memorial = 'lib/imgs/julieta_terco.webp';
 
+  /// Miniatura da foto da homenagem (cartão na aba Novenas). O mesmo
+  /// provider é usado para pré-carregar e para desenhar, assim a imagem
+  /// já está pronta quando a aba abre.
+  static const memorialThumbWidth = 180;
+  static ImageProvider memorialThumb() => ResizeImage(const AssetImage(memorial), width: memorialThumbWidth);
+
+  /// Foto grande da homenagem, na largura das fotos de cabeçalho.
+  static ImageProvider memorialPhoto() => ResizeImage(const AssetImage(memorial), width: headerWidth);
+
   /// Todas as fotos de cabeçalho.
   static const headers = [garden, ...tabHeaders, ...mysteries];
 
@@ -65,7 +74,15 @@ class AppImages {
   }
 
   /// Depois que o app abriu: as fotos das outras abas.
-  static Future<void> precacheTabs(BuildContext context) => _precache(context, tabHeaders);
+  static Future<void> precacheTabs(BuildContext context) async {
+    // a homenagem fica no topo da aba Novenas: a miniatura (pequena) vem
+    // primeiro; a foto grande, depois das fotos das abas
+    await precacheImage(memorialThumb(), context).catchError((_) {});
+    if (!context.mounted) return;
+    await _precache(context, tabHeaders);
+    if (!context.mounted) return;
+    await precacheImage(memorialPhoto(), context).catchError((_) {});
+  }
 
   /// Ao abrir o Santo Terço: as fotos dos mistérios.
   static Future<void> precacheMysteries(BuildContext context) => _precache(context, mysteries);

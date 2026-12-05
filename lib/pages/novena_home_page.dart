@@ -194,7 +194,7 @@ class _MemorialCard extends StatelessWidget {
                     border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.8), width: 1.5),
                   ),
                   child: ClipOval(
-                    child: Image.asset(MemorialJulietaPage.photo, fit: BoxFit.cover, cacheWidth: 160),
+                    child: Image(image: AppImages.memorialThumb(), fit: BoxFit.cover, gaplessPlayback: true),
                   ),
                 ),
                 const SizedBox(width: 14),

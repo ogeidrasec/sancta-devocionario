@@ -50,7 +50,7 @@ class MemorialJulietaPage extends StatelessWidget {
               children: [
                 AspectRatio(
                   aspectRatio: 1,
-                  child: Image.asset(photo, fit: BoxFit.cover, cacheWidth: AppImages.headerWidth),
+                  child: Image(image: AppImages.memorialPhoto(), fit: BoxFit.cover, gaplessPlayback: true),
                 ),
                 Positioned(
                   left: 0,
