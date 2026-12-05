@@ -57,6 +57,12 @@ void main() {
   });
 
 
+  test('Guadalupe: de 3 a 11 de dezembro, festa em 12', () {
+    final w = NovenaFeasts.nextWindow('novena_guadalupe', DateTime(2026, 12, 4))!;
+    expect(w.start, DateTime(2026, 12, 3));
+    expect(w.feast, DateTime(2026, 12, 12));
+  });
+
   group('ordem por data', () {
     const ids = ['novena_natal', 'novena_sao_jose', 'novena_anjos_guarda', 'novena_cristo_rei', 'sem_data'];
     List<String> order(DateTime d) => NovenaFeasts.sortByDate(ids, (x) => x, d);

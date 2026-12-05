@@ -26,6 +26,7 @@ class NovenaData {
       _getSantaRitaNovena(l10n),
       _getCristoReiNovena(l10n),
       _getAnjosGuardaNovena(l10n),
+      _getGuadalupeNovena(l10n),
     ];
   }
 
@@ -786,6 +787,29 @@ class NovenaData {
       closingPrayer: l10n.prayerGuardianAngelContent,
       prayerInstruction: l10n.novenaAngelsPrayers,
       days: const [],
+    );
+  }
+
+  static NovenaContent _getGuadalupeNovena(AppLocalizations l10n) {
+    return NovenaContent(
+      id: 'novena_guadalupe',
+      title: l10n.novenaGuadalupeTitle,
+      description: l10n.novenaGuadalupeDesc,
+      icon: Icons.local_florist,
+      openingPrayer: l10n.novenaGuadalupeOpening,
+      closingPrayer: l10n.novenaGuadalupeClosing,
+      prayerInstruction: l10n.novenaGuadalupePrayers,
+      days: [
+        NovenaDay(dayNumber: 1, title: l10n.novenaGuadalupeDay1Title, meditation: l10n.novenaGuadalupeDay1Meditation),
+        NovenaDay(dayNumber: 2, title: l10n.novenaGuadalupeDay2Title, meditation: l10n.novenaGuadalupeDay2Meditation),
+        NovenaDay(dayNumber: 3, title: l10n.novenaGuadalupeDay3Title, meditation: l10n.novenaGuadalupeDay3Meditation),
+        NovenaDay(dayNumber: 4, title: l10n.novenaGuadalupeDay4Title, meditation: l10n.novenaGuadalupeDay4Meditation),
+        NovenaDay(dayNumber: 5, title: l10n.novenaGuadalupeDay5Title, meditation: l10n.novenaGuadalupeDay5Meditation),
+        NovenaDay(dayNumber: 6, title: l10n.novenaGuadalupeDay6Title, meditation: l10n.novenaGuadalupeDay6Meditation),
+        NovenaDay(dayNumber: 7, title: l10n.novenaGuadalupeDay7Title, meditation: l10n.novenaGuadalupeDay7Meditation),
+        NovenaDay(dayNumber: 8, title: l10n.novenaGuadalupeDay8Title, meditation: l10n.novenaGuadalupeDay8Meditation),
+        NovenaDay(dayNumber: 9, title: l10n.novenaGuadalupeDay9Title, meditation: l10n.novenaGuadalupeDay9Meditation),
+      ],
     );
   }
 }

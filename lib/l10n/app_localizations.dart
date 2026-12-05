@@ -11881,6 +11881,144 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ó meu Jesus sepultado, beijo a pedra que Vos encerra. Mas ao terceiro dia haveis de ressuscitar. Pela vossa gloriosa Ressurreição, peço-Vos que me façais ressuscitar glorioso convosco no último dia, para estar eternamente convosco no Céu, amando-Vos e louvando-Vos para sempre. Eu Vos amo e arrependo-me de Vos ter ofendido; não permitais que eu jamais me separe de Vós.'**
   String get viaSacra14Prayer;
+
+  /// No description provided for @novenaGuadalupeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novena a Nossa Senhora de Guadalupe'**
+  String get novenaGuadalupeTitle;
+
+  /// No description provided for @novenaGuadalupeDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'De 3 a 11 de dezembro. Festa em 12 de dezembro. Nove dias meditando as aparições a São Juan Diego no monte Tepeyac, no México, em 1531. Padroeira das Américas.'**
+  String get novenaGuadalupeDesc;
+
+  /// No description provided for @novenaGuadalupeOpening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó Santíssima Virgem de Guadalupe, Mãe do verdadeiro Deus por quem se vive, que aparecestes a São Juan Diego no monte Tepeyac e lhe mostrastes o vosso coração de Mãe, eu me coloco sob o vosso manto. Arrependo-me de todo o coração dos meus pecados e quero começar esta novena com humildade e confiança. Recebei-me como filho, ouvi as minhas súplicas e apresentai-as ao vosso Filho Jesus Cristo, se for para a glória de Deus e para o bem da minha alma.'**
+  String get novenaGuadalupeOpening;
+
+  /// No description provided for @novenaGuadalupePrayers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rezar 1 Pai-Nosso, 3 Ave-Marias e 1 Glória ao Pai.\n\nJaculatória: Nossa Senhora de Guadalupe, rogai por nós.'**
+  String get novenaGuadalupePrayers;
+
+  /// No description provided for @novenaGuadalupeClosing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ó Virgem de Guadalupe, Mãe e Senhora nossa, que prometestes ouvir o choro e as tristezas de todos os que vos amam e procuram, consolai-nos nas aflições e curai as nossas dores. Guardai nossas famílias, defendei a vida desde o seio materno e conduzi os povos das Américas e do mundo inteiro ao vosso Filho Jesus. E na hora da nossa morte, mostrai que sois nossa Mãe e acolhei-nos sob o vosso manto. Amém.'**
+  String get novenaGuadalupeClosing;
+
+  /// No description provided for @novenaGuadalupeDay1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'1º Dia - O chamado no Tepeyac'**
+  String get novenaGuadalupeDay1Title;
+
+  /// No description provided for @novenaGuadalupeDay1Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na madrugada de 9 de dezembro de 1531, Juan Diego, índio pobre e recém-batizado, caminhava para a Missa quando ouviu no monte um canto como de pássaros do céu e uma voz que o chamava com carinho: «Juanito, Juan Dieguito». Ó Mãe, ensinai-me a ouvir a voz de Deus no caminho de cada dia e a responder com prontidão, como o vosso humilde mensageiro.'**
+  String get novenaGuadalupeDay1Meditation;
+
+  /// No description provided for @novenaGuadalupeDay2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'2º Dia - A Mãe do verdadeiro Deus'**
+  String get novenaGuadalupeDay2Title;
+
+  /// No description provided for @novenaGuadalupeDay2Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ela se apresentou como a sempre Virgem Maria, Mãe do verdadeiro Deus por quem se vive, e pediu que ali se erguesse uma casa onde mostrasse todo o seu amor, compaixão, auxílio e defesa. Ó Mãe, fazei de meu coração uma casa onde Jesus seja conhecido e amado.'**
+  String get novenaGuadalupeDay2Meditation;
+
+  /// No description provided for @novenaGuadalupeDay3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'3º Dia - A humildade diante da recusa'**
+  String get novenaGuadalupeDay3Title;
+
+  /// No description provided for @novenaGuadalupeDay3Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'O bispo Frei Juan de Zumárraga ouviu Juan Diego, mas não acreditou. Ele voltou triste e pediu à Senhora que mandasse alguém mais importante, pois se sentia pequeno e sem valor. Ó Mãe, ensinai-me a aceitar a incompreensão com paciência e a não desanimar diante das portas fechadas.'**
+  String get novenaGuadalupeDay3Meditation;
+
+  /// No description provided for @novenaGuadalupeDay4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'4º Dia - A confiança da Mãe'**
+  String get novenaGuadalupeDay4Title;
+
+  /// No description provided for @novenaGuadalupeDay4Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'A Virgem respondeu que tinha muitos servidores, mas que era muito necessário que fosse ele, o mais pequeno, a levar o seu pedido. Deus escolhe os humildes para confundir os fortes. Ó Mãe, dai-me a confiança de que, pequeno como sou, posso servir a Deus naquilo que Ele me pede.'**
+  String get novenaGuadalupeDay4Meditation;
+
+  /// No description provided for @novenaGuadalupeDay5Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'5º Dia - O sinal pedido pelo bispo'**
+  String get novenaGuadalupeDay5Title;
+
+  /// No description provided for @novenaGuadalupeDay5Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na segunda visita, o bispo pediu um sinal que provasse que a mensagem vinha do céu. A Senhora prometeu dá-lo no dia seguinte. Ó Mãe, aumentai a minha fé, para que eu não exija sinais, mas confie na palavra de Deus e da sua Igreja.'**
+  String get novenaGuadalupeDay5Meditation;
+
+  /// No description provided for @novenaGuadalupeDay6Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'6º Dia - «Não estou eu aqui, que sou tua Mãe?»'**
+  String get novenaGuadalupeDay6Title;
+
+  /// No description provided for @novenaGuadalupeDay6Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Juan Diego não voltou no dia marcado, pois seu tio Juan Bernardino estava à morte. Tentou passar longe do monte, mas a Virgem saiu ao seu encontro e o consolou: que nada o afligisse, pois ela estava ali, sua Mãe, e ele estava sob a sua sombra e proteção. E o tio foi curado. Ó Mãe, nas minhas doenças e angústias, lembrai-me de que estou no vosso colo.'**
+  String get novenaGuadalupeDay6Meditation;
+
+  /// No description provided for @novenaGuadalupeDay7Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'7º Dia - As rosas no inverno'**
+  String get novenaGuadalupeDay7Title;
+
+  /// No description provided for @novenaGuadalupeDay7Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'A Senhora mandou Juan Diego subir ao alto do monte, onde no frio de dezembro só havia pedras e espinhos. Lá ele encontrou rosas de Castela, perfumadas e cobertas de orvalho, e as levou no seu manto. Ó Mãe, fazei florescer a graça onde a minha vida está árida e seca.'**
+  String get novenaGuadalupeDay7Meditation;
+
+  /// No description provided for @novenaGuadalupeDay8Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'8º Dia - A imagem no manto'**
+  String get novenaGuadalupeDay8Title;
+
+  /// No description provided for @novenaGuadalupeDay8Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diante do bispo, Juan Diego abriu o seu manto, a tilma: as rosas caíram e nele apareceu, pintada, a imagem da Virgem, vestida de sol, com a lua aos pés e as mãos postas em oração. A imagem permanece até hoje. Ó Mãe, imprimi a vossa imagem e as virtudes de Jesus no meu coração.'**
+  String get novenaGuadalupeDay8Meditation;
+
+  /// No description provided for @novenaGuadalupeDay9Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'9º Dia - Mãe das Américas e de todos os povos'**
+  String get novenaGuadalupeDay9Title;
+
+  /// No description provided for @novenaGuadalupeDay9Meditation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desde então, milhões de pessoas abraçaram a fé em Cristo. A Virgem de Guadalupe foi proclamada Padroeira das Américas, e Juan Diego foi canonizado. Ó Mãe, que vos fizestes uma de nós e falastes a língua do vosso povo, reuni todos os povos na única família de Deus e levai-nos ao vosso Filho.'**
+  String get novenaGuadalupeDay9Meditation;
 }
 
 class _AppLocalizationsDelegate

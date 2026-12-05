@@ -7030,4 +7030,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get viaSacra14Prayer =>
       'Ah, my buried Jesus, I kiss the stone that encloses You. But You rose again the third day. I beseech You, by Your glorious Resurrection, make me rise glorious with You at the last day, to be always united with You in heaven, to praise You and love You forever. I love You, and I repent of ever having offended You. Never permit me to separate myself from You again.';
+
+  @override
+  String get novenaGuadalupeTitle => 'Novena to Our Lady of Guadalupe';
+
+  @override
+  String get novenaGuadalupeDesc =>
+      'From December 3 to 11. Feast on December 12. Nine days meditating on the apparitions to Saint Juan Diego on Tepeyac hill, in Mexico, in 1531. Patroness of the Americas.';
+
+  @override
+  String get novenaGuadalupeOpening =>
+      'O Most Holy Virgin of Guadalupe, Mother of the true God for whom we live, who appeared to Saint Juan Diego on Tepeyac hill and showed him your mother\'s heart, I place myself under your mantle. I am sorry with all my heart for my sins, and I wish to begin this novena with humility and trust. Receive me as your child, hear my prayers and present them to your Son Jesus Christ, if it be for the glory of God and the good of my soul.';
+
+  @override
+  String get novenaGuadalupePrayers =>
+      'Pray 1 Our Father, 3 Hail Marys and 1 Glory Be.\n\nAspiration: Our Lady of Guadalupe, pray for us.';
+
+  @override
+  String get novenaGuadalupeClosing =>
+      'O Virgin of Guadalupe, our Mother and Lady, who promised to hear the weeping and sorrows of all who love and seek you, console us in our afflictions and heal our pain. Protect our families, defend life from the mother\'s womb, and lead the peoples of the Americas and of the whole world to your Son Jesus. And at the hour of our death, show yourself our Mother and take us under your mantle. Amen.';
+
+  @override
+  String get novenaGuadalupeDay1Title => 'Day 1 - The call on Tepeyac';
+
+  @override
+  String get novenaGuadalupeDay1Meditation =>
+      'At dawn on December 9, 1531, Juan Diego, a poor and newly baptized Indian, was walking to Mass when he heard on the hill a song like heavenly birds and a voice calling him tenderly: \"Juanito, Juan Dieguito.\" O Mother, teach me to hear God\'s voice along each day\'s road and to answer promptly, like your humble messenger.';
+
+  @override
+  String get novenaGuadalupeDay2Title => 'Day 2 - The Mother of the true God';
+
+  @override
+  String get novenaGuadalupeDay2Meditation =>
+      'She presented herself as the ever-Virgin Mary, Mother of the true God for whom we live, and asked that a house be built there, where she would show all her love, compassion, help and protection. O Mother, make my heart a house where Jesus is known and loved.';
+
+  @override
+  String get novenaGuadalupeDay3Title =>
+      'Day 3 - Humility in the face of refusal';
+
+  @override
+  String get novenaGuadalupeDay3Meditation =>
+      'Bishop Juan de Zumárraga listened to Juan Diego but did not believe him. He returned sad and asked the Lady to send someone more important, for he felt small and worthless. O Mother, teach me to accept being misunderstood with patience and not to lose heart before closed doors.';
+
+  @override
+  String get novenaGuadalupeDay4Title => 'Day 4 - The Mother\'s trust';
+
+  @override
+  String get novenaGuadalupeDay4Meditation =>
+      'The Virgin answered that she had many servants, but that it was very necessary that he, the littlest, should carry her request. God chooses the humble to confound the strong. O Mother, give me the confidence that, small as I am, I can serve God in whatever He asks of me.';
+
+  @override
+  String get novenaGuadalupeDay5Title =>
+      'Day 5 - The sign the bishop asked for';
+
+  @override
+  String get novenaGuadalupeDay5Meditation =>
+      'On the second visit, the bishop asked for a sign proving that the message came from heaven. The Lady promised to give it the next day. O Mother, increase my faith, so that I do not demand signs but trust in the word of God and of His Church.';
+
+  @override
+  String get novenaGuadalupeDay6Title =>
+      'Day 6 - \"Am I not here, I who am your Mother?\"';
+
+  @override
+  String get novenaGuadalupeDay6Meditation =>
+      'Juan Diego did not return on the appointed day, for his uncle Juan Bernardino was dying. He tried to go around the hill, but the Virgin came out to meet him and consoled him: let nothing trouble him, for she was there, his Mother, and he was in her shadow and protection. And his uncle was healed. O Mother, in my illnesses and anguish, remind me that I am in your lap.';
+
+  @override
+  String get novenaGuadalupeDay7Title => 'Day 7 - Roses in winter';
+
+  @override
+  String get novenaGuadalupeDay7Meditation =>
+      'The Lady sent Juan Diego to the top of the hill, where in the cold of December there were only stones and thorns. There he found Castilian roses, fragrant and covered with dew, and carried them in his cloak. O Mother, make grace bloom where my life is barren and dry.';
+
+  @override
+  String get novenaGuadalupeDay8Title => 'Day 8 - The image on the cloak';
+
+  @override
+  String get novenaGuadalupeDay8Meditation =>
+      'Before the bishop, Juan Diego opened his cloak, the tilma: the roses fell, and on it appeared, painted, the image of the Virgin, clothed with the sun, the moon at her feet and her hands joined in prayer. The image remains to this day. O Mother, imprint your image and the virtues of Jesus on my heart.';
+
+  @override
+  String get novenaGuadalupeDay9Title =>
+      'Day 9 - Mother of the Americas and of all peoples';
+
+  @override
+  String get novenaGuadalupeDay9Meditation =>
+      'From then on, millions of people embraced faith in Christ. The Virgin of Guadalupe was proclaimed Patroness of the Americas, and Juan Diego was canonized. O Mother, who became one of us and spoke the language of your people, gather all peoples into the one family of God and lead us to your Son.';
 }
