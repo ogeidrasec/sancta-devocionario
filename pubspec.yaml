@@ -88,6 +88,7 @@ flutter:
     - lib/imgs/misterios_gozosos.webp
     - lib/imgs/misterios_dolorosos.webp
     - lib/imgs/misterios_gloriosos.webp
+    - lib/imgs/julieta_terco.webp
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

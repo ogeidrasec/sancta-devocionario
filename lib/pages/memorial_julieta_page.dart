@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sanctaconscientia/data/novena_data.dart';
 import 'package:sanctaconscientia/l10n/app_localizations.dart';
 import 'package:sanctaconscientia/pages/novena_detail_page.dart';
+import 'package:sanctaconscientia/utils/app_images.dart';
 import 'package:sanctaconscientia/widgets/inner_page.dart';
 
 /// Homenagem a Julieta Perpétuo de Souza: quem ela foi, a jaculatória da
@@ -11,6 +12,9 @@ class MemorialJulietaPage extends StatelessWidget {
 
   /// Cor da homenagem (vinho, como as velas das almas).
   static const color = Color(0xFF5B2A4A);
+
+  /// Foto das mãos de Dona Julieta segurando o seu terço.
+  static const photo = AppImages.memorial;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +42,40 @@ class MemorialJulietaPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          // Foto: as mãos dela com o terço
+          ClipRRect(
+            key: const ValueKey('memorial_photo'),
+            borderRadius: BorderRadius.circular(18),
+            child: Stack(
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Image.asset(photo, fit: BoxFit.cover, cacheWidth: AppImages.headerWidth),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(16, 28, 16, 14),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.transparent, Colors.black.withValues(alpha: 0.65)],
+                      ),
+                    ),
+                    child: Text(
+                      l10n.memorialPhotoCaption,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontStyle: FontStyle.italic, fontSize: 14.5),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
           for (final (icon, title, body) in sections) ...[
             Container(
               padding: const EdgeInsets.all(18),

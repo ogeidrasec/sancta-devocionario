@@ -53,6 +53,14 @@ void main() {
     }
   }
 
+  // espera o banco responder (com a bateria toda rodando, pode demorar)
+  Future<void> until(WidgetTester tester, Finder f) async {
+    for (var i = 0; i < 100 && f.evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
   test('a novena termina na véspera do aniversário de falecimento (25 de janeiro)', () {
     final w = NovenaFeasts.nextWindow('novena_90_almas', DateTime(2027, 1, 1))!;
     expect(w.start, DateTime(2027, 1, 16));
@@ -79,14 +87,17 @@ void main() {
       body: SingleChildScrollView(child: JaculatoryCounter(day: 1, runKey: 'teste', color: MemorialJulietaPage.color)),
     )));
     await settle(tester);
+    await until(tester, find.text('0 de 10 hoje  ·  0 de 90 na novena'));
     for (var i = 0; i < 12; i++) {
-      await tester.tap(find.byKey(const ValueKey('jaculatory_tap')));
+      await tester.tap(find.byKey(const ValueKey('jaculatory_tap')), warnIfMissed: false);
       await settle(tester);
     }
+    await until(tester, find.text('10 de 10 hoje  ·  10 de 90 na novena'));
     expect(find.text('10 de 10 hoje  ·  10 de 90 na novena'), findsOneWidget);
     expect(find.text('As 10 de hoje foram rezadas.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('jaculatory_undo')));
     await settle(tester);
+    await until(tester, find.text('9 de 10 hoje  ·  9 de 90 na novena'));
     expect(find.text('9 de 10 hoje  ·  9 de 90 na novena'), findsOneWidget);
 
     // guardado: outro dia da mesma novena soma no total
@@ -94,6 +105,7 @@ void main() {
       body: SingleChildScrollView(child: JaculatoryCounter(day: 2, runKey: 'teste', color: MemorialJulietaPage.color)),
     )));
     await settle(tester);
+    await until(tester, find.text('0 de 10 hoje  ·  9 de 90 na novena'));
     expect(find.text('0 de 10 hoje  ·  9 de 90 na novena'), findsOneWidget);
   });
 }

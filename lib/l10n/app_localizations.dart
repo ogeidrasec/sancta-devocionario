@@ -12035,7 +12035,7 @@ abstract class AppLocalizations {
   /// No description provided for @memorialCardSubtitle.
   ///
   /// In pt, this message translates to:
-  /// **'Em memória de Julieta Perpétuo de Souza († 2017), que rezava sem cessar pelas almas e pela salvação de toda a sua descendência.'**
+  /// **'Em memória de Julieta Perpétuo de Souza (1923–2017), que rezava sem cessar pelas almas e pela salvação de toda a sua descendência.'**
   String get memorialCardSubtitle;
 
   /// No description provided for @memorialPageTitle.
@@ -12047,7 +12047,7 @@ abstract class AppLocalizations {
   /// No description provided for @memorialPageSubtitle.
   ///
   /// In pt, this message translates to:
-  /// **'† 25 de janeiro de 2017'**
+  /// **'24 de maio de 1923 – 25 de janeiro de 2017'**
   String get memorialPageSubtitle;
 
   /// No description provided for @memorialWhoTitle.
@@ -12059,7 +12059,7 @@ abstract class AppLocalizations {
   /// No description provided for @memorialWhoBody.
   ///
   /// In pt, this message translates to:
-  /// **'Julieta Perpétuo de Souza (falecida em 25 de janeiro de 2017) foi mãe de 21 filhos, dos quais 11 viveram por muitos anos e deram origem a dezenas de descendentes. Ao lado do esposo, Geraldo da Costa Lemos (falecido em 7 de janeiro de 2001), viveu uma existência marcada pela oração constante, pelo trabalho, pela criação dos filhos e pela intercessão fervorosa pelas almas do purgatório.\n\nEla ensinava que todos deviam rezar muito e participar, ao menos aos domingos e dias santos, da Santa Missa, recordando ser este o acontecimento mais importante do mundo. Corrigia com amor sincero, sem soberba, os que rezavam pouco, movida pelo desejo ardente de alcançar a salvação de toda a sua descendência: filhos, netos e bisnetos.\n\nQuando sofreu um mal súbito ao fim da vida, seu último gesto foi beijar a cruz, repetindo o exemplo de sua própria mãe. À hora da partida, Elisa de Souza Coelho, mãe de Dona Julieta, beijou um crucifixo de madeira em casa e, conforme a memória transmitida na família, proferiu palavras semelhantes a: \"Venham, meus filhos. Fecham as portas e as janelas, e venham. Aqui é muito bonito...\", entregando-se aos braços do Pai.'**
+  /// **'Julieta Perpétuo de Souza (nascida em 24 de maio de 1923 e falecida em 25 de janeiro de 2017) foi mãe de 21 filhos, dos quais 11 viveram por muitos anos e deram origem a dezenas de descendentes. Ao lado do esposo, Geraldo da Costa Lemos (nascido em 2 de junho de 1912 e falecido em 7 de janeiro de 2001), viveu uma existência marcada pela oração constante, pelo trabalho, pela criação dos filhos e pela intercessão fervorosa pelas almas do purgatório.\n\nEla ensinava que todos deviam rezar muito e participar, ao menos aos domingos e dias santos, da Santa Missa, recordando ser este o acontecimento mais importante do mundo. Corrigia com amor sincero, sem soberba, os que rezavam pouco, movida pelo desejo ardente de alcançar a salvação de toda a sua descendência: filhos, netos e bisnetos.\n\nQuando sofreu um mal súbito ao fim da vida, seu último gesto foi beijar a cruz, repetindo o exemplo de sua própria mãe. À hora da partida, Elisa de Souza Coelho (nascida em 26 de maio de 1885), mãe de Dona Julieta, beijou um crucifixo de madeira em casa e, conforme a memória transmitida na família, proferiu palavras semelhantes a: \"Venham, meus filhos. Fecham as portas e as janelas, e venham. Aqui é muito bonito...\", entregando-se aos braços do Pai.'**
   String get memorialWhoBody;
 
   /// No description provided for @memorialConsolataTitle.
@@ -12271,6 +12271,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Recordando o gesto sereno de Elisa de Souza Coelho ao partir, concluamos entregando nas mãos de Jesus e de Maria os familiares de quem reza, as almas do purgatório e a salvação eterna de cada um.'**
   String get novena90AlmasDay9Meditation;
+
+  /// No description provided for @memorialPhotoCaption.
+  ///
+  /// In pt, this message translates to:
+  /// **'As mãos de Dona Julieta com o seu terço'**
+  String get memorialPhotoCaption;
 }
 
 class _AppLocalizationsDelegate

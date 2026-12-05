@@ -20,7 +20,7 @@ void main() {
       if (!f.path.endsWith('.dart')) continue;
       used.addAll(RegExp(r"lib/imgs/[a-z_]+\.webp").allMatches(f.readAsStringSync()).map((m) => m.group(0)!));
     }
-    expect(used.difference(AppImages.headers.toSet()), isEmpty);
+    expect(used.difference({...AppImages.headers, AppImages.memorial}), isEmpty);
   });
 
   test('ícone e logo pequenos existem, estão no pubspec e não passam de 640 px', () {

@@ -185,14 +185,17 @@ class _MemorialCard extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  width: 52,
-                  height: 52,
+                  width: 60,
+                  height: 60,
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: Colors.white.withValues(alpha: 0.15),
-                    border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.7)),
+                    border: Border.all(color: AppColors.accentGold.withValues(alpha: 0.8), width: 1.5),
                   ),
-                  child: const Icon(Icons.local_fire_department, color: AppColors.accentGold, size: 28),
+                  child: ClipOval(
+                    child: Image.asset(MemorialJulietaPage.photo, fit: BoxFit.cover, cacheWidth: 160),
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

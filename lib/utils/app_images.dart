@@ -34,6 +34,10 @@ class AppImages {
     'lib/imgs/misterios_gloriosos.webp',
   ];
 
+  /// Foto da homenagem a Dona Julieta (as mãos dela com o terço). Não é de
+  /// cabeçalho: só aparece no cartão e na página da homenagem.
+  static const memorial = 'lib/imgs/julieta_terco.webp';
+
   /// Todas as fotos de cabeçalho.
   static const headers = [garden, ...tabHeaders, ...mysteries];
 

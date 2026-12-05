@@ -7125,20 +7125,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memorialCardSubtitle =>
-      'In memory of Julieta Perpétuo de Souza († 2017), who prayed unceasingly for the souls and for the salvation of all her descendants.';
+      'In memory of Julieta Perpétuo de Souza (1923–2017), who prayed unceasingly for the souls and for the salvation of all her descendants.';
 
   @override
   String get memorialPageTitle => 'Julieta Perpétuo de Souza';
 
   @override
-  String get memorialPageSubtitle => '† January 25, 2017';
+  String get memorialPageSubtitle => 'May 24, 1923 – January 25, 2017';
 
   @override
   String get memorialWhoTitle => 'Who was Julieta Perpétuo de Souza';
 
   @override
   String get memorialWhoBody =>
-      'Julieta Perpétuo de Souza (died January 25, 2017) was the mother of 21 children, 11 of whom lived for many years and gave rise to dozens of descendants. With her husband, Geraldo da Costa Lemos (died January 7, 2001), she lived a life marked by constant prayer, work, the raising of her children and fervent intercession for the souls in purgatory.\n\nShe taught that everyone should pray much and attend Holy Mass at least on Sundays and holy days, recalling that it is the most important event in the world. She corrected those who prayed little with sincere love, without pride, moved by an ardent desire for the salvation of all her descendants: children, grandchildren and great-grandchildren.\n\nWhen she suffered a sudden illness at the end of her life, her last gesture was to kiss the cross, following the example of her own mother. At the hour of her passing, Elisa de Souza Coelho, Dona Julieta\'s mother, kissed a wooden crucifix at home and, according to the memory handed down in the family, said words like: \"Come, my children. Close the doors and the windows, and come. It is very beautiful here...\", giving herself into the arms of the Father.';
+      'Julieta Perpétuo de Souza (born May 24, 1923, died January 25, 2017) was the mother of 21 children, 11 of whom lived for many years and gave rise to dozens of descendants. With her husband, Geraldo da Costa Lemos (born June 2, 1912, died January 7, 2001), she lived a life marked by constant prayer, work, the raising of her children and fervent intercession for the souls in purgatory.\n\nShe taught that everyone should pray much and attend Holy Mass at least on Sundays and holy days, recalling that it is the most important event in the world. She corrected those who prayed little with sincere love, without pride, moved by an ardent desire for the salvation of all her descendants: children, grandchildren and great-grandchildren.\n\nWhen she suffered a sudden illness at the end of her life, her last gesture was to kiss the cross, following the example of her own mother. At the hour of her passing, Elisa de Souza Coelho (born May 26, 1885), Dona Julieta\'s mother, kissed a wooden crucifix at home and, according to the memory handed down in the family, said words like: \"Come, my children. Close the doors and the windows, and come. It is very beautiful here...\", giving herself into the arms of the Father.';
 
   @override
   String get memorialConsolataTitle =>
@@ -7269,4 +7269,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get novena90AlmasDay9Meditation =>
       'Remembering Elisa de Souza Coelho\'s serene gesture as she departed, let us conclude by placing in the hands of Jesus and Mary the relatives of the one who prays, the souls in purgatory and the eternal salvation of each one.';
+
+  @override
+  String get memorialPhotoCaption => 'Dona Julieta\'s hands holding her rosary';
 }
