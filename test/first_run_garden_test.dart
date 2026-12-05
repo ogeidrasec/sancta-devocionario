@@ -128,10 +128,13 @@ void main() {
     expect(tester.getRect(garden).top, moreOrLessEquals(topBefore, epsilon: 1),
         reason: 'o topo do Jardim volta ao lugar, sem ficar cortado');
     expect(tester.takeException(), isNull);
-    // deixa terminar os temporizadores do app (imagens, avisos)
+    // deixa terminar os temporizadores do app (imagens, avisos) e o aviso de
+    // 10 s que o sqflite deixa ao gravar
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
+    await tester.pump(const Duration(seconds: 11));
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 800)));
   });
 }

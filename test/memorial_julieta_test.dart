@@ -107,5 +107,8 @@ void main() {
     await settle(tester);
     await until(tester, find.text('0 de 10 hoje  ·  9 de 90 na novena'));
     expect(find.text('0 de 10 hoje  ·  9 de 90 na novena'), findsOneWidget);
+    // o sqflite deixa um aviso de 10 s ao gravar: deixa vencer antes de sair
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
+    await tester.pump(const Duration(seconds: 11));
   });
 }

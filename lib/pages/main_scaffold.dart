@@ -95,9 +95,10 @@ class MainScaffoldState extends State<MainScaffold> with WidgetsBindingObserver 
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkLaunchPayload();
-      // Fotos das outras abas: logo depois de abrir, uma por vez, para não
-      // pesar na entrada. As dos mistérios só quando o Terço é aberto.
-      _imagesTimer = Timer(const Duration(milliseconds: 1200), () {
+      // Fotos das outras abas: a abertura já começou a prepará-las; aqui só
+      // confere (as prontas saem do cache na hora) e prepara a foto grande da
+      // homenagem. As dos mistérios só quando o Terço é aberto.
+      _imagesTimer = Timer(const Duration(milliseconds: 300), () {
         if (mounted) AppImages.precacheTabs(context);
       });
       if (widget.startTour && mounted) {
