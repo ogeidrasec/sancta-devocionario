@@ -66,8 +66,11 @@ class MyApp extends StatelessWidget {
               final mq = MediaQuery.of(context);
               return MediaQuery(
                 data: mq.copyWith(
+                  // teto de 1,6: fonte grande do celular somada à do app
+                  // passava de 2x e desmontava as telas menores
                   textScaler: TextScaler.linear(
-                    mq.textScaler.scale(1.0) * settingsProvider.textScale,
+                    (mq.textScaler.scale(1.0) * settingsProvider.textScale)
+                        .clamp(0.85, 1.6),
                   ),
                 ),
                 child: PrivacyShield(child: child!),

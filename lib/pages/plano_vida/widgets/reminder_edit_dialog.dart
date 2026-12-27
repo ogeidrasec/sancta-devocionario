@@ -176,8 +176,12 @@ class _ReminderEditDialogState extends State<ReminderEditDialog> {
               padding: const EdgeInsets.fromLTRB(20, 16, 8, 4),
               child: Row(
                 children: [
-                  CircleIcon(icon: style.icon, color: style.color, size: 40),
-                  const SizedBox(width: 12),
+                  // em tela estreita o ícone sai, para o título não quebrar
+                  // no meio da palavra
+                  if (MediaQuery.sizeOf(context).width >= 360) ...[
+                    CircleIcon(icon: style.icon, color: style.color, size: 40),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     child: Text(
                       _isEditing ? l10n.reminderEditTitle : l10n.reminderNewTitle,

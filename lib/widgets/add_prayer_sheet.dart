@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sanctaconscientia/widgets/clamped_tab_bar.dart';
 import 'package:sanctaconscientia/data/novena_data.dart';
 import 'package:sanctaconscientia/data/prayer_data.dart';
 import 'package:sanctaconscientia/l10n/app_localizations.dart';
@@ -110,8 +111,11 @@ class _SheetState extends State<_Sheet> {
       context: host,
       backgroundColor: AppColors.primaryBg,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      // altura conforme o conteúdo, com rolagem se não couber na tela
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -181,7 +185,8 @@ class _SheetState extends State<_Sheet> {
             ),
           ),
           if (_query.trim().isEmpty)
-            TabBar(
+            ClampedTabBar(TabBar(
+              labelPadding: const EdgeInsets.symmetric(horizontal: 2),
               labelColor: AppColors.themeColor,
               unselectedLabelColor: Colors.grey,
               indicatorColor: AppColors.themeColor,
@@ -190,7 +195,7 @@ class _SheetState extends State<_Sheet> {
                 Tab(text: l10n.catNovenasTitle),
                 Tab(text: l10n.rosaryTitle),
               ],
-            ),
+            )),
           Expanded(
             child: _query.trim().isNotEmpty
                 ? _buildResults(context, l10n)

@@ -256,8 +256,11 @@ class PrayerTile extends StatelessWidget {
       context: context,
       backgroundColor: AppColors.primaryBg,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      // altura conforme o conteúdo, com rolagem se não couber na tela
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,

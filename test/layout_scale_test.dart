@@ -32,6 +32,7 @@ import 'package:sanctaconscientia/pages/oracao_page.dart';
 import 'package:sanctaconscientia/pages/relatorio_page.dart';
 import 'package:sanctaconscientia/pages/examination_home_page.dart';
 import 'package:sanctaconscientia/pages/plano_vida_page.dart';
+import 'package:sanctaconscientia/pages/plano_vida/lembretes_tab.dart';
 import 'package:sanctaconscientia/widgets/confession_confirmation_dialog.dart';
 import 'package:sanctaconscientia/widgets/confession_scheduling_dialog.dart';
 import 'package:sanctaconscientia/pages/jornada_confissao_page.dart';
@@ -148,6 +149,39 @@ void main() {
         const RosaryPrayerPage(mysteryType: MysteryType.luminous),
   };
 
+  // Telas que só aparecem depois de um toque (o que a pessoa vê ao adicionar
+  // uma oração, mexer nela ou criar um lembrete).
+  Future<void> tapText(WidgetTester tester, String text) async {
+    final f = find.text(text);
+    expect(f, findsWidgets, reason: 'não achou "$text"');
+    await tester.ensureVisible(f.first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(f.first);
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Widget addSheet() => _Opener((c) => PlanoVidaPage.showPrayerSelectionDialog(c, DateTime.now()));
+  pages['Folha: rezei agora ou plano'] = addSheet;
+  pages['Janela: agendar no plano'] = addSheet;
+  pages['Folha: tipo de lembrete'] = () => const Scaffold(body: LembretesTab());
+  final after = <String, Future<void> Function(WidgetTester)>{
+    'Folha: rezei agora ou plano': (t) => tapText(t, 'Pai Nosso'),
+    'Janela: agendar no plano': (t) async {
+      await tapText(t, 'Pai Nosso');
+      await tapText(t, 'Adicionar ao meu plano');
+      await t.tap(find.byType(Checkbox));
+      await t.pump(const Duration(milliseconds: 600));
+    },
+    'Folha: tipo de lembrete': (t) async {
+      await t.tap(find.byType(FloatingActionButton));
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    },
+  };
+
   for (final screen in _screens.entries) {
     for (final scale in _scales) {
       for (final page in pages.entries) {
@@ -222,8 +256,12 @@ void main() {
               () => Future.delayed(const Duration(milliseconds: 300)));
           await tester.pump(const Duration(milliseconds: 500));
           await tester.pump(const Duration(seconds: 2));
+          try {
+            await after[page.key]?.call(tester);
+          } finally {
+            FlutterError.onError = oldHandler;
+          }
 
-          FlutterError.onError = oldHandler;
           if (other.isNotEmpty) {
             // ignore: avoid_print
             print('OUTROS ERROS [$label]: ${other.toSet().take(3).join(' || ')}');

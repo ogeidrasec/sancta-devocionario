@@ -208,7 +208,9 @@ class _StatusCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(label, style: const TextStyle(fontSize: 12, color: AppColors.secondaryText)),
                 const SizedBox(height: 2),
-                Text(
+                // uma data não pode quebrar no meio: encolhe para caber
+                if (value.contains(' '))
+                  Text(
                   value,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -218,6 +220,20 @@ class _StatusCard extends StatelessWidget {
                     color: AppColors.primaryText,
                   ),
                 ),
+                if (!value.contains(' '))
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                  value,
+                  maxLines: 1,
+                                    style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryText,
+                  ),
+                ),
+                  ),
                 if (sub != null) ...[
                   const SizedBox(height: 2),
                   Text(

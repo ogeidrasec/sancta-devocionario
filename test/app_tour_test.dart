@@ -44,8 +44,9 @@ void main() {
         .setMockMethodCallHandler(const MethodChannel('flutter_timezone'), (c) async => 'America/Sao_Paulo');
   });
 
-  Future<void> pumpApp(WidgetTester tester, {bool startTour = true}) async {
-    tester.view.physicalSize = const Size(411, 891) * 2;
+  Future<void> pumpApp(WidgetTester tester,
+      {bool startTour = true, Size size = const Size(411, 891), double scale = 1.0}) async {
+    tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final reminders = ReminderService(databaseService: DatabaseService(), notificationService: NotificationService());
@@ -69,6 +70,10 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
         home: MainScaffold(startTour: startTour),
       ),
     ));
@@ -208,6 +213,40 @@ void main() {
     await waitFor(tester, find.byKey(const ValueKey('project_dialog')));
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 800)));
   });
+
+  for (final (size, scale) in const [(Size(360, 640), 1.3), (Size(320, 568), 1.6)]) {
+    testWidgets('tela ${size.width.toInt()}x${size.height.toInt()}, texto ${scale}x: botões sempre visíveis',
+        (tester) async {
+      await pumpApp(tester, size: size, scale: scale);
+      for (var i = 0; i < _total; i++) {
+        await waitFor(tester, find.text('${i + 1}/$_total'));
+        expect(find.text('${i + 1}/$_total'), findsOneWidget, reason: 'o guia avançou');
+        // o botão responde de fato (o balão já terminou de aparecer)
+        for (var f = 0; f < 40 && find.byKey(const ValueKey('tour_next')).hitTestable().evaluate().isEmpty; f++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.byKey(const ValueKey('tour_next')).hitTestable(), findsOneWidget, reason: 'passo ${i + 1}');
+        final screen = Offset.zero & size;
+        final bubble = tester.getRect(find.byKey(const ValueKey('tour_bubble')));
+        final next = tester.getRect(find.byKey(const ValueKey('tour_next')));
+        expect(screen.contains(bubble.topLeft), isTrue, reason: 'passo ${i + 1}: balão $bubble');
+        expect(screen.contains(next.bottomRight - const Offset(1, 1)), isTrue, reason: 'passo ${i + 1}: botão $next');
+        expect(tester.takeException(), isNull, reason: 'passo ${i + 1}');
+        final target = buildAppTourSteps(AppLocalizationsPt())[i].target;
+        if (target == AppTourKeys.garden || target == AppTourKeys.growth) {
+          // o começo do cartão aparece abaixo das abas do Jardim
+          final card = tester.getRect(find.byWidgetPredicate((w) => w is TourAnchor && w.ref == target));
+          final tabs = tester.getRect(find.byWidgetPredicate((w) => w is TourAnchor && w.ref == AppTourKeys.tabToday));
+          expect(card.top, greaterThanOrEqualTo(tabs.bottom - 1), reason: 'passo ${i + 1}: cartão $card, abas $tabs');
+        }
+        await tester.tap(find.byKey(const ValueKey('tour_next')));
+      }
+      await waitFor(tester, find.byKey(const ValueKey('project_dialog')));
+      expect(find.byKey(const ValueKey('project_dialog')), findsOneWidget, reason: 'o guia chegou ao fim');
+      expect(tester.takeException(), isNull);
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 800)));
+    });
+  }
 
   testWidgets('Voltar e Pular', (tester) async {
     await pumpApp(tester);

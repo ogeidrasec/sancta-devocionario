@@ -204,6 +204,8 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat(reverse: true);
   late final AnimationController _move = AnimationController(vsync: this, duration: _moveDuration);
   late final Animation<double> _moveCurve = CurvedAnimation(parent: _move, curve: Curves.easeInOutCubic);
+  // rolagem do texto do balão, quando ele não cabe inteiro
+  final _bodyScroll = ScrollController();
 
   TourStep get _step => widget.steps[_index];
 
@@ -270,6 +272,7 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
     _pulse.removeListener(_track);
     _pulse.dispose();
     _move.dispose();
+    _bodyScroll.dispose();
     super.dispose();
   }
 
@@ -292,6 +295,7 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
       if (!mounted) return;
     }
     setState(() => _index = i);
+    if (_bodyScroll.hasClients) _bodyScroll.jumpTo(0);
     if (changesTab) {
       _currentTab = step.tab;
       widget.onTabChange(step.tab!);
@@ -304,6 +308,8 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
       await _scrollToTop(AppTourScroll.forTab(step.tab));
       if (!mounted) return;
     }
+    await _scrollUntilBuilt(step);
+    if (!mounted) return;
     await _scrollTargetIntoView(step.target, beforeMove: _closeHole);
     if (!mounted) return;
     final rect = await _measure(attempts: 10);
@@ -374,6 +380,22 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
     await WidgetsBinding.instance.endOfFrame;
   }
 
+  /// Em tela pequena o ponto pode estar tão abaixo que a lista ainda nem o
+  /// montou: desce aos poucos até ele existir.
+  Future<void> _scrollUntilBuilt(TourStep step) async {
+    final target = step.target;
+    final c = AppTourScroll.forTab(step.tab);
+    if (target == null || c == null) return;
+    for (var i = 0; i < 8 && target.currentContext == null && c.hasClients; i++) {
+      final p = c.positions.last;
+      if (p.pixels >= p.maxScrollExtent - 1) return;
+      final next = (p.pixels + p.viewportDimension * 0.7).clamp(p.minScrollExtent, p.maxScrollExtent);
+      await p.animateTo(next, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
+  }
+
   /// No Jardim, garante a sub-aba Hoje (a pessoa pode ter deixado Calendário
   /// ou Lembretes abertos).
   Future<void> _showTodaySubtab() async {
@@ -383,6 +405,22 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
     if (tc == null || tc.index == 0) return;
     tc.animateTo(0);
     await Future.delayed(const Duration(milliseconds: 400));
+  }
+
+  /// No Jardim a lista passa por baixo do cabeçalho fixo (NestedScrollView):
+  /// devolve a rolagem de fora quando [ctx] está nessa lista, ou null.
+  ScrollableState? _underHeader(BuildContext ctx) {
+    if (ctx.findAncestorWidgetOfExactType<NestedScrollView>() == null) return null;
+    final inner = Scrollable.maybeOf(ctx, axis: Axis.vertical);
+    return inner == null ? null : Scrollable.maybeOf(inner.context, axis: Axis.vertical);
+  }
+
+  /// Até onde o cabeçalho do Jardim cobre a tela.
+  double? _headerBottom() {
+    final box = AppTourKeys.tabToday.currentContext?.findRenderObject();
+    final me = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize || !box.attached || me is! RenderBox) return null;
+    return box.localToGlobal(Offset(0, box.size.height), ancestor: me).dy;
   }
 
   /// Se o ponto está numa lista que rola na vertical, rola só essa lista até
@@ -395,10 +433,21 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
       final box = ctx.findRenderObject();
       if (scrollable == null || box is! RenderBox) return;
       final position = scrollable.position;
+      final outer = _underHeader(ctx);
+      final headerBottom = _headerBottom();
+      if (outer != null && headerBottom != null) {
+        await _revealUnderHeader(box, outer.position, position, headerBottom, beforeMove);
+        return;
+      }
       final viewport = RenderAbstractViewport.maybeOf(box);
       if (viewport == null) return;
+      // ponto mais alto que a tela: mostra o começo dele (com 0,25 a rolagem
+      // passava do topo). Em tela baixa, sobe mais o ponto para sobrar lugar
+      // para o balão embaixo.
+      final room = position.viewportDimension;
+      final alignment = box.size.height >= room ? 0.0 : (room < 500 ? 0.05 : 0.25);
       final target = viewport
-          .getOffsetToReveal(box, 0.25)
+          .getOffsetToReveal(box, alignment)
           .offset
           .clamp(position.minScrollExtent, position.maxScrollExtent);
       if ((target - position.pixels).abs() < 2) return;
@@ -406,6 +455,29 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
       if (!mounted) return;
       await position.animateTo(target, duration: const Duration(milliseconds: 350), curve: Curves.easeInOut);
     } catch (_) {}
+  }
+
+  /// Deixa o começo do ponto logo abaixo do cabeçalho. As duas rolagens do
+  /// Jardim andam juntas: primeiro a de fora, depois a da lista.
+  Future<void> _revealUnderHeader(RenderBox box, ScrollPosition outer, ScrollPosition inner,
+      double headerBottom, Future<void> Function()? beforeMove) async {
+    final me = context.findRenderObject();
+    if (me is! RenderBox) return;
+    final top = box.localToGlobal(Offset.zero, ancestor: me).dy;
+    final bottom = top + box.size.height;
+    final limit = _navTop ?? me.size.height - 80;
+    if (top >= headerBottom && bottom <= limit) return; // já está inteiro à mostra
+    final now = outer.pixels + inner.pixels;
+    final wanted = (now + top - headerBottom - 8)
+        .clamp(0.0, outer.maxScrollExtent + inner.maxScrollExtent);
+    if ((wanted - now).abs() < 2) return;
+    if (beforeMove != null) await beforeMove();
+    if (!mounted) return;
+    final inOuter = wanted <= outer.maxScrollExtent;
+    await (inOuter ? outer : inner).animateTo(
+        inOuter ? wanted : wanted - outer.maxScrollExtent,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut);
   }
 
   Future<Rect?> _measure({required int attempts}) async {
@@ -425,7 +497,18 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
     final me = context.findRenderObject();
     if (box is! RenderBox || !box.hasSize || !box.attached || me is! RenderBox) return null;
     final topLeft = box.localToGlobal(Offset.zero, ancestor: me);
-    final r = (topLeft & box.size).intersect(Offset.zero & me.size);
+    var r = (topLeft & box.size).intersect(Offset.zero & me.size);
+    // dentro de uma lista, só o pedaço à mostra (o resto fica atrás do
+    // cabeçalho ou fora da área)
+    final scrollable = Scrollable.maybeOf(ctx!, axis: Axis.vertical);
+    final area = scrollable?.context.findRenderObject();
+    if (area is RenderBox && area.hasSize && area.attached) {
+      r = r.intersect(area.localToGlobal(Offset.zero, ancestor: me) & area.size);
+    }
+    final headerBottom = _underHeader(ctx) == null ? null : _headerBottom();
+    if (headerBottom != null && r.top < headerBottom) {
+      r = Rect.fromLTRB(r.left, headerBottom, r.right, r.bottom);
+    }
     return r.width <= 0 || r.height <= 0 ? null : r;
   }
 
@@ -447,12 +530,71 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
     _next();
   }
 
+  static const _titleStyle = TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppColors.primaryText);
+  static const _bodyStyle = TextStyle(fontSize: 14.5, height: 1.45, color: AppColors.primaryText);
+
+  /// Menor altura em que o balão ainda mostra título, um trecho e os botões.
+  static const _minBubble = 210.0;
+
+  /// Altura que o balão precisa para mostrar o texto inteiro.
+  double _neededHeight(BuildContext context, double width, TextScaler scaler) {
+    double measure(String text, TextStyle style, double maxWidth) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout(maxWidth: maxWidth);
+      final h = painter.height;
+      painter.dispose();
+      return h;
+    }
+
+    final inner = (width > 460 ? 460.0 : width) - 30;
+    final title = measure(_step.title, _titleStyle, inner - 90);
+    final body = measure(_step.body, _bodyStyle, inner - 6);
+    // margens, espaços, barra de progresso e botões
+    return (title > 38 ? title : 38) + body + 96;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return LayoutBuilder(builder: (context, c) {
       final size = Size(c.maxWidth, c.maxHeight);
       final hole = _to;
+      // fonte muito grande em tela baixa deixaria o balão maior que a tela
+      final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: size.height < 700 ? 1.15 : 1.35);
+      final pad = MediaQuery.of(context).padding;
+      // O balão fica sempre no mesmo lugar (colado acima da barra de baixo), e
+      // assim os botões Voltar e Próximo ficam sempre no mesmo ponto da tela.
+      // Só muda (vai para o topo ou encolhe, com o texto rolando) quando
+      // cobriria o ponto iluminado.
+      final bottomLimit = _navTop ?? (size.height - pad.bottom - 80);
+      final top = pad.top + 8;
+      final full = bottomLimit - top;
+      final needed = _neededHeight(context, size.width - 32, scaler);
+      var atTop = false;
+      var maxHeight = full;
+      final target = hole?.inflate(10);
+      if (target != null) {
+        final height = needed < full ? needed : full;
+        final bottomRect = Rect.fromLTRB(16, bottomLimit - height, size.width - 16, bottomLimit);
+        if (target.overlaps(bottomRect)) {
+          final above = target.top - top;
+          final below = bottomLimit - target.bottom;
+          if (above >= needed) {
+            atTop = true;
+          } else {
+            // sem espaço dos dois lados: fica embaixo, para o começo do
+            // ponto continuar à mostra
+            atTop = above > below && above >= _minBubble;
+            final best = atTop ? above : below;
+            // ponto grande demais: o balão ocupa até metade da tela
+            maxHeight = best >= _minBubble ? best : (full * 0.5 > _minBubble ? full * 0.5 : _minBubble);
+          }
+        }
+      }
+
       final bubble = IgnorePointer(
         ignoring: !_visible,
         child: AnimatedOpacity(
@@ -463,20 +605,16 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
             offset: _visible ? Offset.zero : const Offset(0, 0.04),
             duration: const Duration(milliseconds: 280),
             curve: Curves.easeOut,
-            child: _bubble(l10n),
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: scaler),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: maxHeight),
+                child: _bubble(l10n),
+              ),
+            ),
           ),
         ),
       );
-      final pad = MediaQuery.of(context).padding;
-      // O balão fica sempre no mesmo lugar (colado acima da barra de baixo), e
-      // assim os botões Voltar e Próximo ficam sempre no mesmo ponto da tela.
-      // Só vai para o topo quando cobriria o ponto iluminado.
-      final bottomLimit = _navTop ?? (size.height - pad.bottom - 80);
-      final needed = 200.0 + (_step.body.length / 33).ceil() * 22.0;
-      final bottomRect = Rect.fromLTRB(16, bottomLimit - needed, size.width - 16, bottomLimit);
-      final topRect = Rect.fromLTWH(16, pad.top + 8, size.width - 32, needed);
-      final target = hole?.inflate(10);
-      final atTop = target != null && target.overlaps(bottomRect) && !target.overlaps(topRect);
 
       return Material(
         type: MaterialType.transparency,
@@ -496,25 +634,13 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
                 ),
               ),
             ),
-            if (atTop)
-              Positioned(
-                left: 16,
-                right: 16,
-                top: pad.top + 8,
-                bottom: size.height - bottomLimit,
-                child: Align(alignment: Alignment.topCenter, child: SingleChildScrollView(child: bubble)),
-              )
-            else
-              Positioned(
-                left: 16,
-                right: 16,
-                top: pad.top + 8,
-                bottom: size.height - bottomLimit,
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: SingleChildScrollView(reverse: true, child: bubble),
-                ),
-              ),
+            Positioned(
+              left: 16,
+              right: 16,
+              top: top,
+              bottom: size.height - bottomLimit,
+              child: Align(alignment: atTop ? Alignment.topCenter : Alignment.bottomCenter, child: bubble),
+            ),
           ],
         ),
       );
@@ -545,12 +671,7 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
                 child: Icon(_step.icon, color: AppColors.primaryText, size: 20),
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  _step.title,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppColors.primaryText),
-                ),
-              ),
+              Expanded(child: Text(_step.title, style: _titleStyle)),
               Text(
                 '${_index + 1}/${widget.steps.length}',
                 style: const TextStyle(fontSize: 12, color: AppColors.secondaryText, fontWeight: FontWeight.w600),
@@ -558,7 +679,18 @@ class _AppTourOverlayState extends State<AppTourOverlay> with TickerProviderStat
             ],
           ),
           const SizedBox(height: 10),
-          Text(_step.body, style: const TextStyle(fontSize: 14.5, height: 1.45, color: AppColors.primaryText)),
+          // o texto rola por dentro quando falta espaço; os botões ficam
+          Flexible(
+            child: Scrollbar(
+              controller: _bodyScroll,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: _bodyScroll,
+                padding: const EdgeInsets.only(right: 6),
+                child: Text(_step.body, style: _bodyStyle),
+              ),
+            ),
+          ),
           const SizedBox(height: 6),
           // progresso
           ClipRRect(

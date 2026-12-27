@@ -265,8 +265,9 @@ class MainScaffoldState extends State<MainScaffold> with WidgetsBindingObserver 
         selectedItemColor: AppColors.accentGold,
         unselectedItemColor: Colors.white,
         iconSize: 30,
-        selectedFontSize: 14,
-        unselectedFontSize: 12,
+        // em tela estreita, letras menores para "Santo Terço" caber inteiro
+        selectedFontSize: MediaQuery.sizeOf(context).width < 370 ? 11 : 14,
+        unselectedFontSize: MediaQuery.sizeOf(context).width < 370 ? 11 : 12,
         items: [
           BottomNavigationBarItem(
             icon: TourAnchor(ref: AppTourKeys.navGarden, child: const Icon(Icons.park)),

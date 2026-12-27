@@ -1,3 +1,4 @@
+import 'package:sanctaconscientia/widgets/clamped_tab_bar.dart';
 import 'package:sanctaconscientia/utils/date_text.dart';
 import 'package:flutter/material.dart';
 import 'package:sanctaconscientia/utils/app_images.dart';
@@ -79,7 +80,8 @@ class PlanoVidaPage extends StatelessWidget {
                   ],
                 ),
               ),
-              bottom: TabBar(
+              bottom: ClampedTabBar(TabBar(
+                labelPadding: const EdgeInsets.symmetric(horizontal: 2),
                 labelColor: AppColors.accentGold,
                 unselectedLabelColor: Colors.white,
                 indicatorColor: AppColors.accentGold,
@@ -92,7 +94,7 @@ class PlanoVidaPage extends StatelessWidget {
                   TourAnchorTab(ref: AppTourKeys.tabCalendar, child: Tab(text: AppLocalizations.of(context)!.tabCalendar, icon: const Icon(Icons.calendar_month))),
                   TourAnchorTab(ref: AppTourKeys.tabReminders, child: Tab(text: AppLocalizations.of(context)!.tabReminders, icon: const Icon(Icons.notifications_active))),
                 ],
-              ),
+              )),
             ),
           ],
           body: const TabBarView(

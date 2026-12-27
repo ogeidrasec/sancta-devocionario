@@ -1,0 +1,1 @@
+Fixes for small screens and large fonts: the app guide and the add-prayer sheets now fit the screen.
